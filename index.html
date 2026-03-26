@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ovation Assisted Living — Website Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream:#F6F3EB; --warm:#EEF2EE; --stone:#D8E2D6;
+  --slate:#5E727F; --slate-d:#4A5C68; --slate-l:#EAF1F5; --slate-ll:#F0F6F9;
+  --sage:#7B8B78; --sky:#A5CADD; --tan:#BB8F77; --tan-l:#F5EDE7;
+  --dark:#3D4F58; --ink:#2C3030; --ink2:#3E4A4A; --ink3:#6B7878; --ink4:#9AACAC;
+  --white:#FFFFFF; --rule:#D8E2D6;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;}
+
+.preview-bar{background:var(--dark);color:rgba(255,255,255,0.7);text-align:center;padding:10px 24px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.12em;position:sticky;top:0;z-index:1000;}
+.preview-bar strong{color:#fff;}
+
+nav{background:var(--cream);border-bottom:1px solid var(--rule);position:sticky;top:36px;z-index:999;display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:80px;}
+.nav-logo{cursor:pointer;}
+.nav-links{display:flex;gap:28px;align-items:center;}
+.nav-links a{font-size:13.5px;font-weight:500;color:var(--ink2);text-decoration:none;cursor:pointer;transition:color 0.15s;}
+.nav-links a:hover,.nav-links a.active{color:var(--slate);}
+.nav-cta{background:var(--slate)!important;color:white!important;padding:10px 20px;border-radius:4px;font-weight:600!important;font-size:13px!important;}
+.nav-cta:hover{background:var(--slate-d)!important;}
+.nav-phone{font-size:13px;font-weight:600;color:var(--dark);display:flex;align-items:center;gap:6px;}
+
+.page{display:none;} .page.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.page.active>*{animation:fadeUp 0.4s ease both;}
+.page.active>*:nth-child(2){animation-delay:0.07s;}
+.page.active>*:nth-child(3){animation-delay:0.14s;}
+
+/* HERO */
+.hero{min-height:88vh;position:relative;overflow:hidden;display:flex;align-items:center;}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#3D4F58 0%,#4A5C50 100%);}
+.hero-bg img{width:100%;height:100%;object-fit:cover;opacity:0.28;}
+.hero-content{position:relative;z-index:2;max-width:780px;padding:120px 80px;}
+.eyebrow-hero{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--sky);margin-bottom:22px;}
+.hero-headline{font-family:'DM Serif Display',serif;font-size:72px;font-weight:400;line-height:1.05;color:var(--white);margin-bottom:26px;}
+.hero-headline em{font-style:italic;color:var(--stone);}
+.hero-sub{font-size:17px;line-height:1.75;color:rgba(255,255,255,0.7);max-width:520px;margin-bottom:44px;}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:28px;}
+.btn-hero{padding:14px 30px;background:var(--slate);color:white;border:none;border-radius:4px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:background 0.15s;}
+.btn-hero:hover{background:var(--slate-d);}
+.btn-ghost{padding:14px 30px;background:transparent;color:white;border:1.5px solid rgba(255,255,255,0.4);border-radius:4px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:all 0.15s;}
+.btn-ghost:hover{border-color:white;background:rgba(255,255,255,0.08);}
+.hero-phone{color:rgba(255,255,255,0.65);font-size:15px;} .hero-phone strong{color:white;}
+
+/* SECTIONS */
+section{padding:96px 80px;} section.narrow{padding:96px 160px;} section.tight{padding:72px 80px;}
+section.dark{background:var(--dark);} section.warm{background:var(--warm);}
+
+.eyebrow{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--tan);margin-bottom:14px;display:block;}
+.sec-title{font-family:'DM Serif Display',serif;font-size:50px;font-weight:400;line-height:1.1;color:var(--ink);margin-bottom:20px;}
+.sec-title.lt{color:var(--white);} .sec-title em{font-style:italic;}
+.body{font-size:15.5px;line-height:1.8;color:var(--ink2);max-width:620px;}
+.body.lt{color:rgba(255,255,255,0.72);}
+
+/* INTRO */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;}
+.round-img{border-radius:10px;overflow:hidden;} .round-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.aspect43{aspect-ratio:4/3;}
+
+/* SERVICES */
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:52px;}
+.svc-card{background:var(--white);padding:36px 28px;border-top:3px solid transparent;cursor:pointer;transition:all 0.2s;}
+.svc-card:hover{background:var(--slate-ll);border-top-color:var(--slate);}
+.svc-icon{margin-bottom:16px;} .svc-icon svg{stroke:var(--slate);}
+.svc-name{font-family:'DM Serif Display',serif;font-size:20px;color:var(--ink);margin-bottom:8px;}
+.svc-desc{font-size:13.5px;line-height:1.7;color:var(--ink3);}
+
+/* LOC CARDS */
+.loc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px;}
+.loc-card{background:var(--white);border-radius:10px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,0.06);transition:transform 0.2s,box-shadow 0.2s;}
+.loc-card:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(0,0,0,0.11);}
+.loc-img{height:210px;overflow:hidden;} .loc-img img{width:100%;height:100%;object-fit:cover;}
+.loc-body{padding:24px;}
+.loc-name{font-family:'DM Serif Display',serif;font-size:22px;color:var(--ink);margin-bottom:4px;}
+.loc-city{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--tan);margin-bottom:10px;}
+.loc-desc{font-size:13.5px;line-height:1.7;color:var(--ink3);margin-bottom:20px;}
+.loc-btns{display:flex;gap:8px;}
+.btn-outline{flex:1;padding:9px 4px;border:1.5px solid var(--slate);color:var(--slate);background:transparent;border-radius:4px;font-family:'DM Sans',sans-serif;font-size:12.5px;font-weight:600;cursor:pointer;transition:all 0.15s;text-align:center;}
+.btn-outline:hover{background:var(--slate);color:white;}
+.btn-solid{flex:1;padding:9px 4px;background:var(--slate);color:white;border:none;border-radius:4px;font-family:'DM Sans',sans-serif;font-size:12.5px;font-weight:600;cursor:pointer;transition:background 0.15s;text-align:center;}
+.btn-solid:hover{background:var(--slate-d);}
+
+/* TESTIMONIALS */
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px;}
+.test-card{background:var(--white);padding:30px 26px;border-radius:8px;position:relative;}
+.test-card::before{content:'\201C';font-family:'DM Serif Display',serif;font-size:68px;color:var(--sky);opacity:0.25;position:absolute;top:6px;left:18px;line-height:1;}
+.test-q{font-size:14.5px;line-height:1.75;color:var(--ink2);font-style:italic;margin-bottom:18px;}
+.test-auth{font-size:13px;font-weight:600;color:var(--slate);} .test-loc{font-size:12px;color:var(--ink4);margin-top:2px;}
+.stars{color:#D4A843;font-size:13px;margin-bottom:10px;letter-spacing:1px;}
+
+/* DIFF */
+.diff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.08);margin-top:52px;}
+.diff-item{background:rgba(255,255,255,0.04);padding:34px 30px;border-top:2px solid transparent;transition:all 0.2s;}
+.diff-item:hover{background:rgba(255,255,255,0.08);border-top-color:var(--sky);}
+.diff-num{font-family:'DM Mono',monospace;font-size:11px;color:var(--sky);margin-bottom:12px;}
+.diff-title{font-family:'DM Serif Display',serif;font-size:20px;color:white;margin-bottom:10px;}
+.diff-desc{font-size:13.5px;line-height:1.7;color:rgba(255,255,255,0.5);}
+
+/* FAQ */
+.faq-wrap{max-width:740px;margin:52px auto 0;}
+.faq-item{border-bottom:1px solid var(--rule);}
+.faq-q{padding:20px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:15.5px;font-weight:500;color:var(--ink);gap:14px;}
+.faq-q:hover{color:var(--slate);}
+.faq-icon{color:var(--slate);font-size:22px;font-weight:300;flex-shrink:0;transition:transform 0.2s;}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+.faq-a{display:none;padding:0 0 20px;font-size:14.5px;line-height:1.75;color:var(--ink3);}
+.faq-item.open .faq-a{display:block;}
+
+/* CTA BAND */
+.cta-band{background:var(--slate);padding:80px;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap;}
+.cta-band h2{font-family:'DM Serif Display',serif;font-size:40px;font-weight:400;color:white;margin-bottom:8px;}
+.cta-band p{font-size:15px;color:rgba(255,255,255,0.75);}
+.btn-white{padding:15px 30px;background:white;color:var(--slate);border:none;border-radius:4px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:opacity 0.15s;white-space:nowrap;}
+.btn-white:hover{opacity:0.9;}
+.cta-phone{color:rgba(255,255,255,0.85);font-size:16px;font-weight:600;}
+
+/* PAGE HEADER */
+.ph{background:linear-gradient(135deg,#3D4F58 0%,#4A5C50 100%);padding:100px 80px 80px;position:relative;overflow:hidden;}
+.ph img.ph-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.12;}
+.ph-inner{position:relative;z-index:2;}
+.ph-eye{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--sky);margin-bottom:16px;}
+.ph-h1{font-family:'DM Serif Display',serif;font-size:60px;font-weight:400;color:white;line-height:1.06;max-width:680px;}
+.ph-h1 em{font-style:italic;color:var(--stone);}
+.ph-p{font-size:16px;color:rgba(255,255,255,0.65);max-width:520px;margin-top:18px;line-height:1.75;}
+
+/* ABOUT / VALUES */
+.val-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:52px;}
+.val-item{background:var(--warm);padding:34px 30px;border-left:3px solid var(--tan);}
+.val-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--ink);margin-bottom:8px;}
+.val-desc{font-size:13.5px;line-height:1.7;color:var(--ink3);}
+
+/* SVC FULL */
+.svc-full{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;padding:80px;border-bottom:1px solid var(--rule);}
+.svc-full:last-child{border-bottom:none;}
+.svc-full.rev{direction:rtl;} .svc-full.rev>*{direction:ltr;}
+.svc-tag{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--tan);margin-bottom:14px;}
+.svc-h{font-family:'DM Serif Display',serif;font-size:40px;font-weight:400;color:var(--ink);margin-bottom:18px;line-height:1.1;}
+.svc-p{font-size:14.5px;line-height:1.8;color:var(--ink2);}
+
+/* LOCATIONS FULL */
+.loc-full{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+.loc-addr-row{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;color:var(--ink3);margin-top:8px;}
+.loc-btns2{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;}
+.btn-p{padding:12px 26px;background:var(--slate);color:white;border:none;border-radius:4px;font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;transition:background 0.15s;}
+.btn-p:hover{background:var(--slate-d);}
+.btn-s{padding:12px 26px;background:transparent;border:1.5px solid var(--slate);color:var(--slate);border-radius:4px;font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;transition:all 0.15s;}
+.btn-s:hover{background:var(--slate);color:white;}
+.map-wrap{margin-top:20px;border-radius:8px;overflow:hidden;border:1px solid var(--rule);}
+.map-wrap iframe{width:100%;height:220px;border:none;display:block;}
+
+/* FORM */
+.form-panel{background:var(--white);border-radius:10px;padding:38px;box-shadow:0 2px 22px rgba(0,0,0,0.08);}
+.form-title{font-family:'DM Serif Display',serif;font-size:26px;color:var(--ink);margin-bottom:6px;}
+.form-sub{font-size:13.5px;line-height:1.65;color:var(--ink3);margin-bottom:26px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.ff{margin-bottom:13px;}
+.ff label{display:block;font-size:10.5px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:5px;}
+.ff input,.ff select,.ff textarea{width:100%;padding:11px 13px;background:var(--cream);border:1.5px solid var(--rule);border-radius:5px;font-family:'DM Sans',sans-serif;font-size:13.5px;color:var(--ink);transition:border-color 0.15s;appearance:none;}
+.ff input:focus,.ff select:focus,.ff textarea:focus{outline:none;border-color:var(--slate);}
+.ff textarea{min-height:68px;resize:vertical;}
+.btn-form{width:100%;padding:14px;background:var(--slate);color:white;border:none;border-radius:5px;font-family:'DM Sans',sans-serif;font-size:14.5px;font-weight:600;cursor:pointer;transition:background 0.15s;margin-top:6px;}
+.btn-form:hover{background:var(--slate-d);}
+
+/* BLOG */
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:52px;}
+.blog-card{background:var(--white);border-radius:8px;overflow:hidden;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;}
+.blog-card:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(0,0,0,0.1);}
+.blog-img{height:190px;overflow:hidden;} .blog-img img{width:100%;height:100%;object-fit:cover;}
+.blog-body{padding:22px;}
+.blog-tag{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--tan);margin-bottom:8px;}
+.blog-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--ink);margin-bottom:10px;line-height:1.3;}
+.blog-exc{font-size:13.5px;line-height:1.7;color:var(--ink3);margin-bottom:16px;}
+.blog-meta{font-size:12px;color:var(--ink4);display:flex;justify-content:space-between;}
+.read-more{font-size:13px;font-weight:600;color:var(--slate);}
+
+/* CONTACT */
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;padding:80px;}
+.ci-title{font-family:'DM Serif Display',serif;font-size:34px;color:var(--ink);margin-bottom:16px;line-height:1.15;}
+.ci-body{font-size:14.5px;line-height:1.8;color:var(--ink2);margin-bottom:26px;}
+.c-detail{display:flex;flex-direction:column;gap:14px;margin-bottom:32px;}
+.c-item{display:flex;gap:12px;align-items:flex-start;}
+.c-lbl{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);}
+.c-val{font-size:14.5px;color:var(--ink);font-weight:500;margin-top:3px;}
+.lc-cards{display:flex;flex-direction:column;gap:10px;}
+.lc{background:var(--warm);border-radius:7px;padding:14px 18px;border-left:3px solid var(--slate);}
+.lc-n{font-weight:600;font-size:13.5px;color:var(--ink);}
+.lc-a{font-size:12.5px;color:var(--ink3);margin-top:3px;line-height:1.5;}
+
+/* CAREERS */
+.job-list{display:flex;flex-direction:column;gap:13px;margin-top:52px;}
+.job-card{background:var(--white);border-radius:8px;padding:22px 26px;display:flex;align-items:center;justify-content:space-between;gap:20px;border:1.5px solid var(--rule);transition:border-color 0.15s;}
+.job-card:hover{border-color:var(--slate);}
+.job-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--ink);}
+.job-loc{font-size:12.5px;color:var(--tan);margin-top:3px;font-weight:500;}
+.job-badge{font-size:11.5px;background:var(--slate-ll);color:var(--slate);padding:4px 12px;border-radius:20px;font-weight:600;}
+
+/* FOOTER */
+footer{background:var(--ink);color:rgba(255,255,255,0.55);padding:64px 80px 34px;}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px;}
+.fb p{font-size:13.5px;line-height:1.8;max-width:255px;margin-top:14px;}
+.fc h4{font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:16px;}
+.fc a{display:block;font-size:13.5px;color:rgba(255,255,255,0.55);text-decoration:none;margin-bottom:10px;cursor:pointer;transition:color 0.15s;}
+.fc a:hover{color:var(--sky);}
+.fbtm{border-top:1px solid rgba(255,255,255,0.08);padding-top:20px;display:flex;justify-content:space-between;font-size:11.5px;}
+
+.divider{height:1px;background:var(--rule);margin:0 80px;}
+
+@media(max-width:900px){
+  nav{padding:0 20px;} .nav-links{display:none;} .hero-content{padding:80px 24px;} .hero-headline{font-size:46px;}
+  section{padding:56px 24px;} section.narrow{padding:56px 24px;} section.tight{padding:56px 24px;}
+  .two-col,.val-grid,.svc-full,.loc-full,.contact-wrap{grid-template-columns:1fr;}
+  .svc-full.rev{direction:ltr;} .svc-grid,.loc-grid,.test-grid,.diff-grid,.blog-grid{grid-template-columns:1fr;}
+  .cta-band{padding:48px 24px;} .ph{padding:72px 24px 56px;} .ph-h1{font-size:42px;}
+  .fg{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="preview-bar"><strong>WEBSITE PREVIEW</strong> — Ovation Assisted Living · Hudson.Social HQ · March 2026 · Photos sourced from existing Ovation location websites — final build uses Ovation's in-house photography</div>
+
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">
+    <!--
+      Faithful recreation of the Ovation logo:
+      - Wide house roofline extending well past the O on both sides
+      - Chimney on right slope
+      - Large open serif O
+      - Tree growing from inside-left of O: curved trunk + many branching stems with individual oval leaves
+      - OVATION large spaced caps below
+      - Thin horizontal rule
+      - ASSISTED LIVING (spaced caps, smaller)
+      - & MEMORY CARE (lightest, smallest)
+    -->
+    <svg width="230" height="64" viewBox="0 0 230 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Wide roofline — extends far left and right of the O -->
+      <polyline points="2,24 30,6 58,24" stroke="#5E727F" stroke-width="3" fill="none" stroke-linejoin="miter" stroke-linecap="square"/>
+      <!-- Roof eaves horizontal lines on each side -->
+      <line x1="0" y1="24" x2="8" y2="24" stroke="#5E727F" stroke-width="3" stroke-linecap="square"/>
+      <line x1="52" y1="24" x2="60" y2="24" stroke="#5E727F" stroke-width="3" stroke-linecap="square"/>
+      <!-- Chimney on right slope -->
+      <rect x="44" y="9" width="5" height="8" rx="0.5" fill="#5E727F"/>
+      <!-- Large serif O (the main letterform) -->
+      <text x="10" y="52" font-family="'DM Serif Display',Georgia,serif" font-size="44" font-weight="400" fill="#5E727F" letter-spacing="-1">O</text>
+      <!-- Tree: main trunk curves up from bottom-left of O toward center -->
+      <path d="M22,50 C21,44 20,38 22,30 C23,24 25,20 24,15" stroke="#5E727F" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <!-- Left main branch sweeping out -->
+      <path d="M21,38 C17,33 12,28 8,22" stroke="#5E727F" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      <!-- Left sub-branches -->
+      <path d="M20,42 C15,38 10,34 7,29" stroke="#5E727F" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+      <path d="M21,34 C16,30 13,26 11,21" stroke="#5E727F" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+      <!-- Right branch going toward center of O -->
+      <path d="M23,28 C27,24 28,20 27,15" stroke="#5E727F" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      <path d="M22,32 C26,28 29,25 30,21" stroke="#5E727F" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+      <!-- Leaves on left outer branch -->
+      <ellipse cx="7" cy="21" rx="3.5" ry="2" fill="#5E727F" transform="rotate(-50 7 21)"/>
+      <ellipse cx="9" cy="26" rx="3.2" ry="1.9" fill="#5E727F" transform="rotate(-42 9 26)"/>
+      <ellipse cx="6" cy="28" rx="2.8" ry="1.7" fill="#5E727F" transform="rotate(-60 6 28)"/>
+      <ellipse cx="11" cy="20" rx="3" ry="1.8" fill="#5E727F" transform="rotate(-38 11 20)"/>
+      <ellipse cx="14" cy="24" rx="2.8" ry="1.7" fill="#5E727F" transform="rotate(-30 14 24)"/>
+      <ellipse cx="10" cy="31" rx="2.6" ry="1.6" fill="#5E727F" transform="rotate(-50 10 31)"/>
+      <ellipse cx="13" cy="28" rx="2.5" ry="1.6" fill="#5E727F" transform="rotate(-35 13 28)"/>
+      <ellipse cx="7" cy="33" rx="2.5" ry="1.5" fill="#5E727F" transform="rotate(-55 7 33)"/>
+      <!-- Leaves on right/center branch -->
+      <ellipse cx="27" cy="14" rx="3.2" ry="1.9" fill="#5E727F" transform="rotate(25 27 14)"/>
+      <ellipse cx="30" cy="18" rx="2.8" ry="1.7" fill="#5E727F" transform="rotate(18 30 18)"/>
+      <ellipse cx="31" cy="22" rx="2.6" ry="1.6" fill="#5E727F" transform="rotate(10 31 22)"/>
+      <ellipse cx="25" cy="18" rx="2.5" ry="1.6" fill="#5E727F" transform="rotate(5 25 18)"/>
+      <ellipse cx="28" cy="22" rx="2.4" ry="1.5" fill="#5E727F" transform="rotate(-5 28 22)"/>
+      <!-- Top cluster leaves on trunk tip -->
+      <ellipse cx="23" cy="14" rx="3" ry="1.8" fill="#5E727F" transform="rotate(-10 23 14)"/>
+      <ellipse cx="21" cy="17" rx="2.5" ry="1.5" fill="#5E727F" transform="rotate(-20 21 17)"/>
+
+      <!-- OVATION wordmark — spaced serif caps -->
+      <text x="68" y="32" font-family="'DM Serif Display',Georgia,serif" font-size="22" font-weight="400" fill="#3D4F58" letter-spacing="4">OVATION</text>
+      <!-- Thin horizontal rule -->
+      <line x1="68" y1="38" x2="228" y2="38" stroke="#A5CADD" stroke-width="0.8"/>
+      <!-- ASSISTED LIVING -->
+      <text x="68" y="49" font-family="'DM Sans',Helvetica,sans-serif" font-size="7.5" font-weight="500" fill="#7B8B78" letter-spacing="3">ASSISTED LIVING</text>
+      <!-- & MEMORY CARE -->
+      <text x="68" y="59" font-family="'DM Sans',Helvetica,sans-serif" font-size="6.8" font-weight="400" fill="#9AACAC" letter-spacing="2.8">&amp; MEMORY CARE</text>
+    </svg>
+  </div>
+  <div class="nav-links">
+    <a onclick="showPage('home')" id="nav-home" class="active">Home</a>
+    <a onclick="showPage('about')" id="nav-about">About</a>
+    <a onclick="showPage('services')" id="nav-services">Services</a>
+    <a onclick="showPage('locations')" id="nav-locations">Our Locations</a>
+    <a onclick="showPage('blog')" id="nav-blog">Blog</a>
+    <a onclick="showPage('careers')" id="nav-careers">Careers</a>
+    <a onclick="showPage('contact')" id="nav-contact" class="nav-cta">Speak With a Care Advisor</a>
+  </div>
+  <div class="nav-phone">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3D4F58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.09 9.81 19.79 19.79 0 01.03 1.21 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+    480-439-4000
+  </div>
+</nav>
+
+<!-- ══════════ HOME ══════════ -->
+<div class="page active" id="page-home">
+
+  <div class="hero">
+    <div class="hero-bg">
+      <img src="https://static.wixstatic.com/media/9a7d3e_d8f985f09cf1493b9eaca677f2c55a18~mv2.jpg/v1/fill/w_980,h_468,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/9a7d3e_d8f985f09cf1493b9eaca677f2c55a18~mv2.jpg" alt="Montelena assisted living Queen Creek AZ">
+    </div>
+    <div class="hero-content">
+      <div class="eyebrow-hero">Queen Creek · Gilbert · East Valley, Arizona</div>
+      <h1 class="hero-headline">Care That Feels<br><em>Like Home.</em></h1>
+      <p class="hero-sub">At Ovation, every resident deserves to feel at home — surrounded by familiar comforts, genuine relationships, and care built around who they are as a person.</p>
+      <div class="hero-actions">
+        <button class="btn-hero" onclick="document.getElementById('form-section').scrollIntoView({behavior:'smooth'})">Speak With a Care Advisor</button>
+        <button class="btn-ghost" onclick="showPage('locations')">View Our Locations</button>
+      </div>
+      <p class="hero-phone">Call us today — <strong>480-439-4000</strong></p>
+    </div>
+  </div>
+
+  <!-- BRAND INTRO -->
+  <section>
+    <div class="two-col">
+      <div>
+        <span class="eyebrow">Locally Owned · East Valley, Arizona</span>
+        <h2 class="sec-title">An Extension of Your<br><em>Family's Support Team</em></h2>
+        <p class="body" style="margin-bottom:18px;">Our three communities are designed to feel warm and residential, not clinical — because families aren't choosing a facility. They're choosing a team of advocating caregivers who will know your loved one by name from day one.</p>
+        <p class="body" style="margin-bottom:30px;">We are locally owned and locally invested. Three locations in Queen Creek and Gilbert, Arizona — all operating with the same commitment to personalized, family-focused care.</p>
+        <button class="btn-p" onclick="showPage('about')">Learn Our Story</button>
+      </div>
+      <div class="round-img aspect43">
+        <img src="https://majesticrosecarehome.com/wp-content/uploads/2023/12/25-redhogmediaaz-scaled.jpg" alt="Outdoor space at Majestic Rose assisted living Gilbert AZ">
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SERVICES -->
+  <section class="tight">
+    <span class="eyebrow">What We Offer</span>
+    <h2 class="sec-title">Care Built Around<br><em>the Individual</em></h2>
+    <div class="svc-grid">
+      <div class="svc-card" onclick="showPage('services')">
+        <div class="svc-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <div class="svc-name">Assisted Daily Living</div>
+        <div class="svc-desc">Support with daily tasks that preserves dignity and independence at every step.</div>
+      </div>
+      <div class="svc-card" onclick="showPage('services')">
+        <div class="svc-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+        <div class="svc-name">Memory Care</div>
+        <div class="svc-desc">A calm, familiar environment for residents with Alzheimer's, dementia, or memory-related conditions.</div>
+      </div>
+      <div class="svc-card" onclick="showPage('services')">
+        <div class="svc-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+        <div class="svc-name">Respite Care</div>
+        <div class="svc-desc">Short-term care that gives family caregivers the rest they need, with full confidence their loved one is cared for.</div>
+      </div>
+      <div class="svc-card" onclick="showPage('services')">
+        <div class="svc-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <div class="svc-name">Independent Living</div>
+        <div class="svc-desc">Community and light support for residents who are largely independent but ready for a home-like setting.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATIONS PREVIEW -->
+  <section class="warm tight">
+    <span class="eyebrow">Three Communities</span>
+    <h2 class="sec-title">Find the Right Location<br><em>Near You</em></h2>
+    <div class="loc-grid">
+      <div class="loc-card">
+        <div class="loc-img"><img src="https://static.wixstatic.com/media/9a7d3e_62982e3c25104e35bd9832cf65b4633c~mv2_d_5760_3840_s_4_2.jpg/v1/fill/w_980,h_653,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/9a7d3e_62982e3c25104e35bd9832cf65b4633c~mv2_d_5760_3840_s_4_2.jpg" alt="Montelena assisted living Queen Creek AZ"></div>
+        <div class="loc-body">
+          <div class="loc-name">Montelena</div>
+          <div class="loc-city">20174 E Sonoqui Blvd · Queen Creek, AZ 85142</div>
+          <div class="loc-desc">A close-knit community in Queen Creek where staff and residents build lasting relationships quickly.</div>
+          <div class="loc-btns"><div class="btn-outline" onclick="showPage('contact')">Get More Info</div><div class="btn-solid">Call Now</div></div>
+        </div>
+      </div>
+      <div class="loc-card">
+        <div class="loc-img"><img src="https://majesticrosecarehome.com/wp-content/uploads/2023/12/5acd017ba71d8c15cf680a39-1674778446612-09-redhogmediaaz.jpg" alt="Majestic Rose assisted living Gilbert AZ"></div>
+        <div class="loc-body">
+          <div class="loc-name">Majestic Rose</div>
+          <div class="loc-city">4723 E. Buckboard Court · Gilbert, AZ 85297</div>
+          <div class="loc-desc">A warm, home-like community in Gilbert where residents maintain the routines that bring them comfort.</div>
+          <div class="loc-btns"><div class="btn-outline" onclick="showPage('contact')">Get More Info</div><div class="btn-solid">Call Now</div></div>
+        </div>
+      </div>
+      <div class="loc-card">
+        <div class="loc-img"><img src="https://memoryassistedliving.care/wp-content/uploads/2023/12/hero-5acd017ba71d8c15cf680a39-01-redhogmediaaz.jpg" alt="Accolade assisted living Gilbert AZ"></div>
+        <div class="loc-body">
+          <div class="loc-name">Accolade</div>
+          <div class="loc-city">4689 South Bandit Road · Gilbert, AZ 85297</div>
+          <div class="loc-desc">A thoughtfully designed home in Gilbert offering 10 private bedrooms and structured, consistent support.</div>
+          <div class="loc-btns"><div class="btn-outline" onclick="showPage('contact')">Get More Info</div><div class="btn-solid">Call Now</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFFERENTIATORS -->
+  <section class="dark">
+    <span class="eyebrow" style="color:var(--sky);">Why Ovation</span>
+    <h2 class="sec-title lt">What Sets Us<br><em>Apart</em></h2>
+    <div class="diff-grid">
+      <div class="diff-item"><div class="diff-num">01</div><div class="diff-title">Locally Owned & Operated</div><div class="diff-desc">We are not a corporate chain. A local East Valley team with a personal stake in every resident's wellbeing.</div></div>
+      <div class="diff-item"><div class="diff-num">02</div><div class="diff-title">Low Staff-to-Resident Ratio</div><div class="diff-desc">Eyes on your loved one at all times. Our ratio ensures every resident receives real, individual attention every day.</div></div>
+      <div class="diff-item"><div class="diff-num">03</div><div class="diff-title">Frequent Nurse Visits</div><div class="diff-desc">Our residents see a nurse consistently — not every two or three weeks like many competitors.</div></div>
+      <div class="diff-item"><div class="diff-num">04</div><div class="diff-title">Home-Cooked Meals Daily</div><div class="diff-desc">Three nutritionally balanced meals made from scratch each day. Real food that makes a house feel like a home.</div></div>
+      <div class="diff-item"><div class="diff-num">05</div><div class="diff-title">Pricing Locked for the Year</div><div class="diff-desc">Your rate is set for the year. It only changes if your loved one's care needs change — no surprises, ever.</div></div>
+      <div class="diff-item"><div class="diff-num">06</div><div class="diff-title">Family Is Part of the Team</div><div class="diff-desc">Transparent communication, easy access, and a genuine partnership. You will always know what is happening.</div></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="tight">
+    <span class="eyebrow">What Families Say</span>
+    <h2 class="sec-title">Stories From the<br><em>Ovation Community</em></h2>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="test-q">"I can't thank you enough for the kindness, patience, and tenderness. You all made our days better by comforting us and comforting Jim when he needed it the most."</div>
+        <div class="test-auth">Margie — Scottsdale, AZ</div>
+        <div class="test-loc">Majestic Rose · Gilbert, AZ</div>
+      </div>
+      <div class="test-card">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="test-q">"We are forever grateful for the patience and kindness afforded our Mother. We deeply appreciate the recognition of her individuality with dignity and respect."</div>
+        <div class="test-auth">Doddie — Gilbert, AZ</div>
+        <div class="test-loc">Majestic Rose · Gilbert, AZ</div>
+      </div>
+      <div class="test-card">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="test-q">"Our decision was made when I contacted the owners and they welcomed us with open arms and genuinely compassionate hearts. Majestic Rose has become part of our family's lives."</div>
+        <div class="test-auth">Annette — Gilbert, AZ</div>
+        <div class="test-loc">Majestic Rose · Gilbert, AZ</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT FORM SECTION -->
+  <section class="warm" id="form-section">
+    <div class="two-col">
+      <div>
+        <span class="eyebrow">Get In Touch</span>
+        <h2 class="sec-title">We'd Love to Meet<br><em>Your Family.</em></h2>
+        <p class="body" style="margin-bottom:18px;">We understand that finding the right home for your loved one is one of the most important decisions you'll ever make. We're here to answer every question and ease every concern.</p>
+        <p class="body" style="margin-bottom:26px;">Fill out the form to request a call with one of our Care Advisors. It's on that call where we'll learn more about your needs and, if it's the right fit, arrange a walk-through at the location that interests you most.</p>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5E727F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.09 9.81 19.79 19.79 0 01.03 1.21 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+          <span style="font-size:17px;font-weight:700;color:var(--dark);">480-439-4000</span>
+        </div>
+      </div>
+      <div class="form-panel">
+        <div class="form-title">Request a Call With a Care Advisor</div>
+        <div class="form-sub">A member of our team will reach out to you directly to learn more about your family's needs.</div>
+        <form onsubmit="return false;">
+          <div class="form-row">
+            <div class="ff"><label>First Name</label><input placeholder="Jane"></div>
+            <div class="ff"><label>Last Name</label><input placeholder="Smith"></div>
+          </div>
+          <div class="ff"><label>Phone Number</label><input placeholder="(480) 000-0000"></div>
+          <div class="ff"><label>Email Address</label><input placeholder="jane@email.com"></div>
+          <div class="ff"><label>Relationship to Resident</label><select><option value="">Select...</option><option>Son / Daughter</option><option>Spouse / Partner</option><option>Sibling</option><option>Other Family Member</option><option>Legal Guardian</option></select></div>
+          <div class="ff"><label>Brief Diagnosis or Care Needs</label><textarea placeholder="Tell us a little about your loved one's situation..."></textarea></div>
+          <div class="ff"><label>Timeframe</label><select><option value="">Select...</option><option>Immediately</option><option>Within 30 days</option><option>1–3 months</option><option>3–6 months</option><option>Still researching</option></select></div>
+          <div class="ff"><label>Location of Interest</label><select><option value="">Select...</option><option>Montelena — Queen Creek, AZ</option><option>Majestic Rose — Gilbert, AZ</option><option>Accolade — Gilbert, AZ</option><option>Not sure yet</option></select></div>
+          <button class="btn-form">Request a Call With a Care Advisor</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="narrow" style="text-align:center;">
+    <span class="eyebrow" style="display:block;text-align:center;">Common Questions</span>
+    <h2 class="sec-title" style="text-align:center;margin:0 auto;">Frequently Asked<br><em>Questions</em></h2>
+    <div class="faq-wrap" style="text-align:left;">
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What types of care does Ovation provide?<span class="faq-icon">+</span></div><div class="faq-a">Ovation offers Assisted Daily Living, Memory Care, Respite Care, and Independent Living across three communities in Queen Creek and Gilbert, Arizona.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">How is Ovation different from a nursing home?<span class="faq-icon">+</span></div><div class="faq-a">Ovation is a residential care home — not a large institutional nursing facility. We offer a home-like environment with a low staff-to-resident ratio, personalized care plans, and staff who know your loved one as a person, not a patient.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">How is pricing structured?<span class="faq-icon">+</span></div><div class="faq-a">Pricing at Ovation is locked in for the year. Your rate only changes if your loved one's care needs change — no surprise increases, no hidden fees.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What is included in the base price?<span class="faq-icon">+</span></div><div class="faq-a">Room rent, three home-cooked meals a day plus snacks, daily activities, personal laundry service, cleaning of bedrooms and bathrooms, linen changes, supervision of all medications, and genuine care and attention from our team. Personal care is included with base rent.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">How do I arrange a walk-through of a location?<span class="faq-icon">+</span></div><div class="faq-a">Start by requesting a call with one of our Care Advisors using the form above or by calling 480-439-4000. During that call we'll learn more about your loved one's needs and, if it's the right fit, arrange a walk-through of whichever location makes the most sense for your family.</div></div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <div><h2>Ready to Take the Next Step?</h2><p>Call us or fill out the form — a Care Advisor will reach out to you shortly.</p></div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
+      <button class="btn-white" onclick="showPage('contact')">Request a Call</button>
+      <span class="cta-phone">480-439-4000</span>
+    </div>
+  </div>
+
+  <footer>
+    <div class="fg">
+      <div class="fb">
+        <svg width="160" height="50" viewBox="0 0 160 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polyline points="9,17 22,6 35,17" stroke="#A5CADD" stroke-width="2.2" fill="none"/>
+          <rect x="29" y="6.5" width="3.5" height="5.5" rx="0.5" fill="#A5CADD"/>
+          <text x="11" y="40" font-family="'DM Serif Display',Georgia,serif" font-size="32" fill="#A5CADD">O</text>
+          <path d="M19,37 Q18,28 21,21" stroke="#D8E2D6" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          <path d="M19,32 Q13,26 11,20" stroke="#D8E2D6" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <ellipse cx="10.5" cy="19" rx="2.8" ry="1.8" fill="#D8E2D6" transform="rotate(-32 10.5 19)"/>
+          <ellipse cx="12.5" cy="24" rx="2.2" ry="1.5" fill="#D8E2D6" transform="rotate(-20 12.5 24)"/>
+          <text x="42" y="23" font-family="'DM Serif Display',Georgia,serif" font-size="15.5" fill="white" letter-spacing="3">OVATION</text>
+          <line x1="42" y1="28" x2="158" y2="28" stroke="#A5CADD" stroke-width="0.65"/>
+          <text x="42" y="38" font-family="'DM Sans',Helvetica,sans-serif" font-size="6.5" fill="#A5CADD" letter-spacing="2.5">ASSISTED LIVING</text>
+          <text x="42" y="47" font-family="'DM Sans',Helvetica,sans-serif" font-size="6" fill="#7B8B78" letter-spacing="2">&amp; MEMORY CARE</text>
+        </svg>
+        <p>Three communities. One trusted team. Serving Queen Creek, Gilbert, and the East Valley of Arizona with personalized, family-focused residential care.</p>
+      </div>
+      <div class="fc"><h4>Navigate</h4><a onclick="showPage('home')">Home</a><a onclick="showPage('about')">About Ovation</a><a onclick="showPage('services')">Services</a><a onclick="showPage('locations')">Our Locations</a><a onclick="showPage('blog')">Blog</a><a onclick="showPage('contact')">Contact</a><a onclick="showPage('careers')">Careers</a></div>
+      <div class="fc"><h4>Locations</h4><a onclick="showPage('locations')">Montelena — Queen Creek</a><a onclick="showPage('locations')">Majestic Rose — Gilbert</a><a onclick="showPage('locations')">Accolade — Gilbert</a></div>
+      <div class="fc"><h4>Contact</h4><a>480-439-4000</a><a onclick="showPage('contact')">Request a Call</a><a>Queen Creek & Gilbert, AZ</a></div>
+    </div>
+    <div class="fbtm"><span>© 2026 Ovation Assisted Living & Memory Care. All rights reserved.</span><span>Website by Hudson.Social HQ</span></div>
+  </footer>
+</div>
+
+<!-- ══════════ ABOUT ══════════ -->
+<div class="page" id="page-about">
+  <div class="ph">
+    <img class="ph-bg" src="https://majesticrosecarehome.com/wp-content/uploads/2024/03/hero-5acd017ba71d8c15cf680a39-01-redhogmediaaz.jpg" alt="">
+    <div class="ph-inner">
+      <div class="ph-eye">Our Story</div>
+      <h1 class="ph-h1">We're Not Just a Facility.<br><em>We're Family.</em></h1>
+      <p class="ph-p">Ovation was built on the belief that every person deserves to age with dignity, comfort, and people who genuinely know them.</p>
+    </div>
+  </div>
+  <section>
+    <div class="two-col">
+      <div class="round-img aspect43"><img src="https://majesticrosecarehome.com/wp-content/uploads/2023/12/5acd017ba71d8c15cf680a39-1674778528715-14-redhogmediaaz.jpg" alt="Common area at Majestic Rose assisted living Gilbert AZ"></div>
+      <div>
+        <span class="eyebrow">The Ovation Story</span>
+        <h2 class="sec-title">Why We Do<br><em>What We Do</em></h2>
+        <p class="body" style="margin-bottom:16px;">"At Ovation we believe that every resident deserves to feel at home. Residents are surrounded by familiar comforts, genuine relationships, and care that's built around who they are as a person."</p>
+        <p class="body" style="margin-bottom:16px;">Our three communities are designed to feel warm and residential, not clinical — because families aren't choosing a facility. They're choosing a support team that advocates for their loved ones.</p>
+        <p class="body">We are locally owned and locally invested. We know the East Valley communities we serve because we are part of them.</p>
+      </div>
+    </div>
+  </section>
+  <section class="warm">
+    <div style="text-align:center;max-width:620px;margin:0 auto 52px;">
+      <span class="eyebrow" style="display:block;text-align:center;">The Care You Can Count On</span>
+      <h2 class="sec-title" style="text-align:center;">Our Commitments<br><em>to Your Family</em></h2>
+    </div>
+    <div class="val-grid">
+      <div class="val-item"><div class="val-title">Eyes On Your Loved One — Always</div><div class="val-desc">Our low staff-to-resident ratio means your family member receives real, individual attention. Not a glance — genuine, consistent presence.</div></div>
+      <div class="val-item"><div class="val-title">Staff Who Know Your Loved One's Name</div><div class="val-desc">Familiar faces. Consistent caregivers who know the stories, preferences, and small details that make your loved one who they are.</div></div>
+      <div class="val-item"><div class="val-title">Nurse Visits Far More Frequently</div><div class="val-desc">Our residents see a nurse on a regular, consistent basis — not every two or three weeks like many competitors.</div></div>
+      <div class="val-item"><div class="val-title">Home-Cooked Meals Every Day</div><div class="val-desc">Three nutritionally balanced meals made from scratch every day. Familiar flavors that make a house feel like a home.</div></div>
+      <div class="val-item"><div class="val-title">Pricing Locked for the Year</div><div class="val-desc">Your rate is set for the year. It only changes if your loved one's care needs change. No surprises. Full transparency.</div></div>
+      <div class="val-item"><div class="val-title">You Are Part of the Care Team</div><div class="val-desc">Transparent communication, easy access, and a genuine partnership. You will always know what is happening.</div></div>
+    </div>
+  </section>
+  <section class="dark" style="text-align:center;">
+    <span class="eyebrow" style="display:block;text-align:center;color:var(--sky);">Our Team</span>
+    <h2 class="sec-title lt" style="text-align:center;max-width:560px;margin:0 auto 20px;">The People Behind<br><em>the Care</em></h2>
+    <p class="body lt" style="margin:0 auto 44px;text-align:center;">Our caregivers are trained to build relationships, not just execute care plans. They notice when someone is having an off day. They celebrate the small victories. Staff retention matters to us because continuity matters to your loved one.</p>
+    <button class="btn-white" onclick="showPage('contact')">Request a Call — Learn More</button>
+  </section>
+  <div class="cta-band"><div><h2>Come See It For Yourself.</h2><p>A call and a walk-through tells more than any website ever could.</p></div><div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;"><button class="btn-white" onclick="showPage('contact')">Request a Call</button><span class="cta-phone">480-439-4000</span></div></div>
+  <footer><div class="fg"><div class="fb"><svg width="170" height="52" viewBox="0 0 170 52" fill="none" xmlns="http://www.w3.org/2000/svg"><polyline points="1,19 22,5 43,19" stroke="#A5CADD" stroke-width="2.5" fill="none" stroke-linejoin="miter" stroke-linecap="square"/><line x1="0" y1="19" x2="5" y2="19" stroke="#A5CADD" stroke-width="2.5" stroke-linecap="square"/><line x1="40" y1="19" x2="45" y2="19" stroke="#A5CADD" stroke-width="2.5" stroke-linecap="square"/><rect x="33" y="7" width="4" height="6" rx="0.5" fill="#A5CADD"/><text x="8" y="42" font-family="'DM Serif Display',Georgia,serif" font-size="35" fill="#A5CADD">O</text><path d="M17,40 C16,34 15,28 17,22 C18,17 20,14 19,10" stroke="#D8E2D6" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M16,32 C12,27 8,22 5,17" stroke="#D8E2D6" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M17,26 C21,22 22,18 21,13" stroke="#D8E2D6" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="4" cy="16" rx="2.8" ry="1.6" fill="#D8E2D6" transform="rotate(-50 4 16)"/><ellipse cx="7" cy="20" rx="2.5" ry="1.5" fill="#D8E2D6" transform="rotate(-40 7 20)"/><ellipse cx="6" cy="24" rx="2.3" ry="1.4" fill="#D8E2D6" transform="rotate(-52 6 24)"/><ellipse cx="10" cy="22" rx="2.3" ry="1.4" fill="#D8E2D6" transform="rotate(-32 10 22)"/><ellipse cx="21" cy="12" rx="2.5" ry="1.5" fill="#D8E2D6" transform="rotate(22 21 12)"/><ellipse cx="23" cy="16" rx="2.3" ry="1.4" fill="#D8E2D6" transform="rotate(12 23 16)"/><ellipse cx="18" cy="13" rx="2.3" ry="1.4" fill="#D8E2D6" transform="rotate(-8 18 13)"/><text x="52" y="24" font-family="'DM Serif Display',Georgia,serif" font-size="17" fill="white" letter-spacing="3.5">OVATION</text><line x1="52" y1="29" x2="168" y2="29" stroke="#A5CADD" stroke-width="0.7"/><text x="52" y="39" font-family="'DM Sans',Helvetica,sans-serif" font-size="6.2" font-weight="500" fill="#A5CADD" letter-spacing="2.5">ASSISTED LIVING</text><text x="52" y="48" font-family="'DM Sans',Helvetica,sans-serif" font-size="5.8" fill="#7B8B78" letter-spacing="2">&amp; MEMORY CARE</text></svg><p>Three communities. One trusted team. East Valley, Arizona.</p></div><div class="fc"><h4>Navigate</h4><a onclick="showPage('home')">Home</a><a onclick="showPage('about')">About</a><a onclick="showPage('services')">Services</a><a onclick="showPage('locations')">Locations</a><a onclick="showPage('contact')">Contact</a></div><div class="fc"><h4>Locations</h4><a>Montelena</a><a>Majestic Rose</a><a>Accolade</a></div><div class="fc"><h4>Contact</h4><a>480-439-4000</a><a onclick="showPage('contact')">Request a Call</a></div></div><div class="fbtm"><span>© 2026 Ovation Assisted Living.</span><span>Website by Hudson.Social HQ</span></div></footer>
+</div>
+
+<!-- ══════════ SERVICES ══════════ -->
+<div class="page" id="page-services">
+  <div class="ph">
+    <img class="ph-bg" src="https://static.wixstatic.com/media/9a7d3e_d8f985f09cf1493b9eaca677f2c55a18~mv2.jpg/v1/fill/w_980,h_468,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/9a7d3e_d8f985f09cf1493b9eaca677f2c55a18~mv2.jpg" alt="">
+    <div class="ph-inner">
+      <div class="ph-eye">Our Services</div>
+      <h1 class="ph-h1">Care Built Around<br><em>Who They Are</em></h1>
+      <p class="ph-p">Every care plan at Ovation starts with the person — not the diagnosis.</p>
+    </div>
+  </div>
+  <div class="svc-full">
+    <div class="round-img aspect43"><img src="https://static.wixstatic.com/media/9a7d3e_755402f847a24a189c7495b601286d29~mv2_d_5760_3840_s_4_2.jpg/v1/fill/w_980,h_653,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/9a7d3e_755402f847a24a189c7495b601286d29~mv2_d_5760_3840_s_4_2.jpg" alt="Montelena assisted living room Queen Creek AZ"></div>
+    <div><div class="svc-tag">Service 01</div><div class="svc-h">Assisted<br>Daily Living</div><p class="svc-p">Help with daily tasks — bathing, dressing, meals, medication management — delivered in a way that preserves dignity and independence at every step. Our caregivers support the person without replacing them.<br><br>Every resident's plan is built around what they need and what they want to continue doing independently. Personal care is included with base rent.</p></div>
+  </div>
+  <div class="svc-full rev">
+    <div class="round-img aspect43"><img src="https://majesticrosecarehome.com/wp-content/uploads/2024/03/hero-5acd017ba71d8c15cf680a39-01-redhogmediaaz.jpg" alt="Memory care Majestic Rose Gilbert AZ"></div>
+    <div><div class="svc-tag">Service 02</div><div class="svc-h">Memory<br>Care</div><p class="svc-p">Specialized care for residents with Alzheimer's, dementia, or other memory-related conditions. At Ovation, memory care means building a physical and emotional environment where every resident feels safe, recognized, and at home — every single day.<br><br>Consistency, calm, and familiarity are the foundations. Familiar faces. Familiar routines.</p></div>
+  </div>
+  <div class="svc-full">
+    <div class="round-img aspect43"><img src="https://static.wixstatic.com/media/9a7d3e_6babc2d7deee4f898b0430cf57339f49~mv2.jpg/v1/fill/w_980,h_653,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/9a7d3e_6babc2d7deee4f898b0430cf57339f49~mv2.jpg" alt="Montelena exterior Queen Creek AZ"></div>
+    <div><div class="svc-tag">Service 03</div><div class="svc-h">Respite<br>Care</div><p class="svc-p">Caring for a loved one full-time is one of the most demanding things a person can do. Respite care at Ovation gives family caregivers a real opportunity to rest — knowing their loved one is receiving full, attentive care from a team they trust.<br><br>Whether you need a week or a month, we provide seamless care so you can step away without worry.</p></div>
+  </div>
+  <div class="svc-full rev">
+    <div class="round-img aspect43"><img src="https://majesticrosecarehome.com/wp-content/uploads/2023/12/25-redhogmediaaz-scaled.jpg" alt="Outdoor space Majestic Rose Gilbert AZ"></div>
+    <div><div class="svc-tag">Service 04</div><div class="svc-h">Independent<br>Living</div><p class="svc-p">For residents who are largely independent but ready for community, connection, and a little support when it is needed. Independent living at Ovation offers the best of both worlds — the freedom of living on your own terms, in an environment where care is available the moment you need it.<br><br>A home-like setting. Real neighbors. A team nearby — not hovering, but always there.</p></div>
+  </div>
+  <div class="cta-band"><div><h2>Not Sure Which Care Is Right?</h2><p>Call us — we'll talk through your loved one's needs and help you find the right fit.</p></div><div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;"><button class="btn-white" onclick="showPage('contact')">Request a Call</button><span class="cta-phone">480-439-4000</span></div></div>
+  <footer><div class="fg"><div class="fb"><svg width="170" height="52" viewBox="0 0 170 52" fill="none" xmlns="http://www.w3.org/2000/svg"><polyline points="1,19 22,5 43,19" stroke="#A5CADD" stroke-width="2.5" fill="none" stroke-linejoin="miter" stroke-linecap="square"/><line x1="0" y1="19" x2="5" y2="19" stroke="#A5CADD" stroke-width="2.5" stroke-linecap="square"/><line x1="40" y1="19" x2="45" y2="19" stroke="#A5CADD" stroke-width="2.5" stroke-linecap="square"/><rect x="33" y="7" width="4" height="6" rx="0.5" fill="#A5CADD"/><text x="8" y="42" font-family="'DM Serif Display',Georgia,serif" font-size="35" fill="#A5CADD">O</text><path d="M17,40 C16,34 15,28 17,22 C18,17 20,14 19,10" stroke="#D8E2D6" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M16,32 C12,27 8,22 5,17" stroke="#D8E2D6" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M17,26 C21,22 22,18 21,13" stroke="#D8E2D6" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="4" cy="16" rx="2.8" ry="1.6" fill="#D8E2D6" transform="rotate(-50 4 16)"/><ellipse cx="7" cy="20" rx="2.5" ry="1.5" fill="#D8E2D6" transform="rotate(-40 7 20)"/><ellipse cx="6" cy="24" rx="2.3" ry="1.4" fill="#D8E2D6" transform="rotate(-52 6 24)"/><ellipse cx="10" cy="22" rx="2.3" ry="1.4" fill="#D8E2D6" transform="rotate(-32 10 22)"/><ellipse cx="21" cy="12" rx="2.5" ry="1.5" fill="#D8E2D6" transform="rotate(22 21 12)"/><ellipse cx="23" cy="16" rx="2.3" ry="1.4" fill="#D8E2D6" transform="rotate(12 23 16)"/><ellipse cx="18" cy="13" rx="2.3" ry="1.4" fill="#D8E2D6" transform="rotate(-8 18 13)"/><text x="52" y="24" font-family="'DM Serif Display',Georgia,serif" font-size="17" fill="white" letter-spacing="3.5">OVATION</text><line x1="52" y1="29" x2="168" y2="29" stroke="#A5CADD" stroke-width="0.7"/><text x="52" y="39" font-family="'DM Sans',Helvetica,sans-serif" font-size="6.2" font-weight="500" fill="#A5CADD" letter-spacing="2.5">ASSISTED LIVING</text><text x="52" y="48" font-family="'DM Sans',Helvetica,sans-serif" font-size="5.8" fill="#7B8B78" letter-spacing="2">&amp; MEMORY CARE</text></svg><p>Three communities. One trusted team. East Valley, Arizona.</p></div><div class="fc"><h4>Navigate</h4><a onclick="showPage('home')">Home</a><a onclick="showPage('about')">About</a><a onclick="showPage('services')">Services</a><a onclick="showPage('locations')">Locations</a><a onclick="showPage('contact')">Contact</a></div><div class="fc"><h4>Locations</h4><a>Montelena</a><a>Majestic Rose</a><a>Accolade</a></div><div class="fc"><h4>Contact</h4><a>480-439-4000</a><a onclick="showPage('contact')">Request a Call</a></div></div><div class="fbtm"><span>© 2026 Ovation Assisted Living.</span><span>Website by Hudson.Social HQ</span></div></footer>
+</div>
+
+<!-- ══════════ LOCATIONS ══════════ -->
+<div class="page" id="page-locations">
+  <div class="ph">
+    <img class="ph-bg" src="https://majesticrosecarehome.com/wp-content/uploads/2023/12/5acd017ba71d8c15cf680a39-1674778528715-14-redhogmediaaz.jpg" alt="">
+    <div class="ph-inner">
+      <div class="ph-eye">Our Communities</div>
+      <h1 class="ph-h1">Three Communities.<br><em>One Trusted Team.</em></h1>
+      <p class="ph-p">Serving Queen Creek, Gilbert, and the East Valley of Arizona. Each location is unique — all three are Ovation.</p>
+    </div>
+  </div>
+
+  <!-- MONTELENA -->
+  <section>
+    <div class="loc-full">
+      <div>
+        <span class="eyebrow">Montelena</span>
+        <h2 class="sec-title">A Community That<br><em>Knows You</em></h2>
+        <p class="body" style="margin-bottom:14px;">A close-knit community in the heart of Queen Creek, Arizona. Staff and residents build lasting relationships quickly — families tell us their loved ones were known by name before the end of their first week.</p>
+        <p class="body" style="margin-bottom:18px;">We take great pride in our warm home environment. Along with a friendly, inviting atmosphere we only hire loving, respectful team members who provide three home-cooked meals daily and genuinely enjoyable daily activities.</p>
+        <div class="loc-addr-row">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5E727F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          20174 E Sonoqui Blvd, Queen Creek, AZ 85142
+        </div>
+        <div class="loc-addr-row">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5E727F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.09 9.81 19.79 19.79 0 01.03 1.21 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+          480-439-4000
+        </div>
+        <div class="loc-btns2">
+          <button class="btn-p" onclick="showPage('contact')">Request a Call</button>
+          <button class="btn-s">Call Montelena</button>
+        </div>
+        <div class="map-wrap">
+          <iframe src="https://maps.google.com/maps?q=20174+E+Sonoqui+Blvd,+Queen+Creek,+AZ+85142&output=embed" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+      <div>
+        <div class="round-img aspect43"><img src="https://static.wixstatic.com/media/9a7d3e_62982e3c25104e35bd9832cf65b4633c~mv2_d_5760_3840_s_4_2.jpg/v1/fill/w_980,h_653,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/9a7d3e_62982e3c25104e35bd9832cf65b4633c~mv2_d_5760_3840_s_4_2.jpg" alt="Montelena interior Queen Creek AZ"></div>
+        <img src="https://static.wixstatic.com/media/9a7d3e_755402f847a24a189c7495b601286d29~mv2_d_5760_3840_s_4_2.jpg/v1/fill/w_980,h_653,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/9a7d3e_755402f847a24a189c7495b601286d29~mv2_d_5760_3840_s_4_2.jpg" alt="Montelena suite Queen Creek AZ" style="width:100%;border-radius:10px;margin-top:16px;object-fit:cover;max-height:200px;">
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- MAJESTIC ROSE -->
+  <section class="warm">
+    <div class="loc-full">
+      <div class="round-img aspect43"><img src="https://majesticrosecarehome.com/wp-content/uploads/2024/03/hero-5acd017ba71d8c15cf680a39-01-redhogmediaaz.jpg" alt="Majestic Rose assisted living memory care Gilbert AZ"></div>
+      <div>
+        <span class="eyebrow">Majestic Rose</span>
+        <h2 class="sec-title">Familiar Faces,<br><em>Warmer Spaces</em></h2>
+        <p class="body" style="margin-bottom:14px;">Located in a quiet neighborhood in Gilbert, Arizona, Majestic Rose is a close-knit community where warmth and familiar faces enrich every day. We prioritize a small-community atmosphere with daily activities and home-cooked meals.</p>
+        <p class="body" style="margin-bottom:18px;">With an average caregiver ratio of 3:1, you can rest assured your loved one will receive incredible attention. Our home is staffed 24 hours a day, every day of the year.</p>
+        <div class="loc-addr-row">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5E727F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          4723 E. Buckboard Court, Gilbert, AZ 85297
+        </div>
+        <div class="loc-addr-row">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5E727F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.09 9.81 19.79 19.79 0 01.03 1.21 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+          (480) 876-0200
+        </div>
+        <div class="loc-btns2">
+          <button class="btn-p" onclick="showPage('contact')">Request a Call</button>
+          <button class="btn-s">Call Majestic Rose</button>
+        </div>
+        <div class="map-wrap">
+          <iframe src="https://maps.google.com/maps?q=4723+E+Buckboard+Court,+Gilbert,+AZ+85297&output=embed" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ACCOLADE -->
+  <section>
+    <div class="loc-full">
+      <div>
+        <span class="eyebrow">Accolade</span>
+        <h2 class="sec-title">High-Quality Care,<br><em>Every Day</em></h2>
+        <p class="body" style="margin-bottom:14px;">Accolade is a thoughtfully designed assisted living home in Gilbert, Arizona, offering 10 large private bedrooms including premium rooms and fully accessible bathrooms. Designed for residents who benefit from structured, consistent support.</p>
+        <p class="body" style="margin-bottom:18px;">Our caregivers provide an individualized service plan tailored to your loved one's specific needs — whether related to aging, illness, or a desire for a safe and secure environment. Companionship and trust are at the center of everything we do.</p>
+        <div class="loc-addr-row">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5E727F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          4689 South Bandit Road, Gilbert, AZ 85297
+        </div>
+        <div class="loc-addr-row">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5E727F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.09 9.81 19.79 19.79 0 01.03 1.21 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+          253-209-5333
+        </div>
+        <div class="loc-btns2">
+          <button class="btn-p" onclick="showPage('contact')">Request a Call</button>
+          <button class="btn-s">Call Accolade</button>
+        </div>
+        <div class="map-wrap">
+          <iframe src="https://maps.google.com/maps?q=4689+South+Bandit+Road,+Gilbert,+AZ+85297&output=embed" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+      <div class="round-img aspect43"><img src="https://memoryassistedliving.care/wp-content/uploads/2023/12/5acd017ba71d8c15cf680a39-1674778528715-14-redhogmediaaz.jpg" alt="Accolade assisted living Gilbert AZ interior"></div>
+    </div>
+  </section>
+
+  <div class="cta-band"><div><h2>Not Sure Which Location Is Right?</h2><p>We'll help you figure it out — call us or request a conversation.</p></div><div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;"><button class="btn-white" onclick="showPage('contact')">Request a Call</button><span class="cta-phone">480-439-4000</span></div></div>
+  <footer><div class="fg"><div class="fb"><svg width="170" height="52" viewBox="0 0 170 52" fill="none" xmlns="http://www.w3.org/2000/svg"><polyline points="1,19 22,5 43,19" stroke="#A5CADD" stroke-width="2.5" fill="none" stroke-linejoin="miter" stroke-linecap="square"/><line x1="0" y1="19" x2="5" y2="19" stroke="#A5CADD" stroke-width="2.5" stroke-linecap="square"/><line x1="40" y1="19" x2="45" y2="19" stroke="#A5CADD" stroke-width="2.5" stroke-linecap="square"/><rect x="33" y="7" width="4" height="6" rx="0.5" fill="#A5CADD"/><text x="8" y="42" font-family="'DM Serif Display',Georgia,serif" font-size="35" fill="#A5CADD">O</text><path d="M17,40 C16,34 15,28 17,22 C18,17 20,14 19,10" stroke="#D8E2D6" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M16,32 C12,27 8,22 5,17" stroke="#D8E2D6" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M17,26 C21,22 22,18 21,13" stroke="#D8E2D6" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="4" cy="16" rx="2.8" ry="1.6" fill="#D8E2D6" transform="rotate(-50 4 16)"/><ellipse cx="7" cy="20" rx="2.5" ry="1.5" fill="#D8E2D6" transform="rotate(-40 7 20)"/><ellipse cx="6" cy="24" rx="2.3" ry="1.4" fill="#D8E2D6" transform="rotate(-52 6 24)"/><ellipse cx="10" cy="22" rx="2.3" ry="1.4" fill="#D8E2D6" transform="rotate(-32 10 22)"/><ellipse cx="21" cy="12" rx="2.5" ry="1.5" fill="#D8E2D6" transform="rotate(22 21 12)"/><ellipse cx="23" cy="16" rx="2.3" ry="1.4" fill="#D8E2D6" transform="rotate(12 23 16)"/><ellipse cx="18" cy="13" rx="2.3" ry="1.4" fill="#D8E2D6" transform="rotate(-8 18 13)"/><text x="52" y="24" font-family="'DM Serif Display',Georgia,serif" font-size="17" fill="white" letter-spacing="3.5">OVATION</text><line x1="52" y1="29" x2="168" y2="29" stroke="#A5CADD" stroke-width="0.7"/><text x="52" y="39" font-family="'DM Sans',Helvetica,sans-serif" font-size="6.2" font-weight="500" fill="#A5CADD" letter-spacing="2.5">ASSISTED LIVING</text><text x="52" y="48" font-family="'DM Sans',Helvetica,sans-serif" font-size="5.8" fill="#7B8B78" letter-spacing="2">&amp; MEMORY CARE</text></svg><p>Three communities. One trusted team. East Valley, Arizona.</p></div><div class="fc"><h4>Navigate</h4><a onclick="showPage('home')">Home</a><a onclick="showPage('about')">About</a><a onclick="showPage('services')">Services</a><a onclick="showPage('locations')">Locations</a><a onclick="showPage('contact')">Contact</a></div><div class="fc"><h4>Locations</h4><a>Montelena — Queen Creek</a><a>Majestic Rose — Gilbert</a><a>Accolade — Gilbert</a></div><div class="fc"><h4>Contact</h4><a>480-439-4000</a><a onclick="showPage('contact')">Request a Call</a></div></div><div class="fbtm"><span>© 2026 Ovation Assisted Living.</span><span>Website by Hudson.Social HQ</span></div></footer>
+</div>
+
+<!-- ══════════ BLOG ══════════ -->
+<div class="page" id="page-blog">
+  <div class="ph">
+    <img class="ph-bg" src="https://majesticrosecarehome.com/wp-content/uploads/2023/12/5acd017ba71d8c15cf680a39-1674778446612-09-redhogmediaaz.jpg" alt="">
+    <div class="ph-inner">
+      <div class="ph-eye">Resources & Insights</div>
+      <h1 class="ph-h1">Helping Families Make<br><em>Confident Decisions</em></h1>
+      <p class="ph-p">Honest, helpful information for families navigating the assisted living journey in the East Valley of Arizona.</p>
+    </div>
+  </div>
+  <section>
+    <span class="eyebrow">Latest Posts</span>
+    <div class="blog-grid">
+      <div class="blog-card">
+        <div class="blog-img"><img src="https://majesticrosecarehome.com/wp-content/uploads/2023/12/5acd017ba71d8c15cf680a39-1674778446612-09-redhogmediaaz.jpg" alt="Person-centered care Ovation assisted living"></div>
+        <div class="blog-body">
+          <div class="blog-tag">Care Philosophy</div>
+          <div class="blog-title">How We Approach Person-Centered Care at Each Location</div>
+          <div class="blog-exc">Person-centered care isn't a program we run — it's the foundation of how we operate across all three Ovation communities.</div>
+          <div class="blog-meta"><span>April 12, 2026</span><span class="read-more">Read More</span></div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img"><img src="https://static.wixstatic.com/media/9a7d3e_62982e3c25104e35bd9832cf65b4633c~mv2_d_5760_3840_s_4_2.jpg/v1/fill/w_600,h_400,al_c,q_80,enc_avif/9a7d3e_62982e3c25104e35bd9832cf65b4633c~mv2_d_5760_3840_s_4_2.jpg" alt="Family guide assisted living Queen Creek AZ"></div>
+        <div class="blog-body">
+          <div class="blog-tag">Family Guide</div>
+          <div class="blog-title">How to Know When It's Time for Assisted Living</div>
+          <div class="blog-exc">One of the hardest questions families face — and one we want to help you answer honestly and without pressure.</div>
+          <div class="blog-meta"><span>Coming Soon</span><span class="read-more">Coming Soon</span></div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img"><img src="https://majesticrosecarehome.com/wp-content/uploads/2023/12/25-redhogmediaaz-scaled.jpg" alt="Memory care Ovation Gilbert AZ"></div>
+        <div class="blog-body">
+          <div class="blog-tag">Memory Care</div>
+          <div class="blog-title">What Does Memory Care Look Like Day-to-Day?</div>
+          <div class="blog-exc">A clear, honest look at what a memory care resident's daily life looks like and what families can expect from our team.</div>
+          <div class="blog-meta"><span>Coming Soon</span><span class="read-more">Coming Soon</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="warm narrow" style="text-align:center;">
+    <span class="eyebrow" style="display:block;text-align:center;">Selected Resources</span>
+    <h2 class="sec-title" style="text-align:center;margin:0 auto 40px;">Helpful Links for<br><em>Families</em></h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:740px;margin:0 auto;">
+      <div style="background:var(--white);padding:20px;border-radius:8px;border-left:3px solid var(--tan);text-align:left;"><div style="font-weight:600;font-size:14px;color:var(--ink);margin-bottom:5px;">A Place for Mom</div><div style="font-size:13px;color:var(--ink3);">Assisted living directory and advisory service.</div></div>
+      <div style="background:var(--white);padding:20px;border-radius:8px;border-left:3px solid var(--tan);text-align:left;"><div style="font-weight:600;font-size:14px;color:var(--ink);margin-bottom:5px;">Caring.com</div><div style="font-size:13px;color:var(--ink3);">Reviews and resources for senior care decisions.</div></div>
+      <div style="background:var(--white);padding:20px;border-radius:8px;border-left:3px solid var(--tan);text-align:left;"><div style="font-weight:600;font-size:14px;color:var(--ink);margin-bottom:5px;">Alzheimer's Association</div><div style="font-size:13px;color:var(--ink3);">Support and resources for memory care families.</div></div>
+    </div>
+  </section>
+  <div class="cta-band"><div><h2>Have a Question We Haven't Answered?</h2><p>Call us — we're happy to talk through anything.</p></div><div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;"><button class="btn-white" onclick="showPage('contact')">Request a Call</button><span class="cta-phone">480-439-4000</span></div></div>
+  <footer><div class="fg"><div class="fb"><svg width="170" height="52" viewBox="0 0 170 52" fill="none" xmlns="http://www.w3.org/2000/svg"><polyline points="1,19 22,5 43,19" stroke="#A5CADD" stroke-width="2.5" fill="none" stroke-linejoin="miter" stroke-linecap="square"/><line x1="0" y1="19" x2="5" y2="19" stroke="#A5CADD" stroke-width="2.5" stroke-linecap="square"/><line x1="40" y1="19" x2="45" y2="19" stroke="#A5CADD" stroke-width="2.5" stroke-linecap="square"/><rect x="33" y="7" width="4" height="6" rx="0.5" fill="#A5CADD"/><text x="8" y="42" font-family="'DM Serif Display',Georgia,serif" font-size="35" fill="#A5CADD">O</text><path d="M17,40 C16,34 15,28 17,22 C18,17 20,14 19,10" stroke="#D8E2D6" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M16,32 C12,27 8,22 5,17" stroke="#D8E2D6" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M17,26 C21,22 22,18 21,13" stroke="#D8E2D6" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="4" cy="16" rx="2.8" ry="1.6" fill="#D8E2D6" transform="rotate(-50 4 16)"/><ellipse cx="7" cy="20" rx="2.5" ry="1.5" fill="#D8E2D6" transform="rotate(-40 7 20)"/><ellipse cx="6" cy="24" rx="2.3" ry="1.4" fill="#D8E2D6" transform="rotate(-52 6 24)"/><ellipse cx="10" cy="22" rx="2.3" ry="1.4" fill="#D8E2D6" transform="rotate(-32 10 22)"/><ellipse cx="21" cy="12" rx="2.5" ry="1.5" fill="#D8E2D6" transform="rotate(22 21 12)"/><ellipse cx="23" cy="16" rx="2.3" ry="1.4" fill="#D8E2D6" transform="rotate(12 23 16)"/><ellipse cx="18" cy="13" rx="2.3" ry="1.4" fill="#D8E2D6" transform="rotate(-8 18 13)"/><text x="52" y="24" font-family="'DM Serif Display',Georgia,serif" font-size="17" fill="white" letter-spacing="3.5">OVATION</text><line x1="52" y1="29" x2="168" y2="29" stroke="#A5CADD" stroke-width="0.7"/><text x="52" y="39" font-family="'DM Sans',Helvetica,sans-serif" font-size="6.2" font-weight="500" fill="#A5CADD" letter-spacing="2.5">ASSISTED LIVING</text><text x="52" y="48" font-family="'DM Sans',Helvetica,sans-serif" font-size="5.8" fill="#7B8B78" letter-spacing="2">&amp; MEMORY CARE</text></svg><p>Three communities. One trusted team. East Valley, Arizona.</p></div><div class="fc"><h4>Navigate</h4><a onclick="showPage('home')">Home</a><a onclick="showPage('about')">About</a><a onclick="showPage('services')">Services</a><a onclick="showPage('locations')">Locations</a><a onclick="showPage('contact')">Contact</a></div><div class="fc"><h4>Locations</h4><a>Montelena</a><a>Majestic Rose</a><a>Accolade</a></div><div class="fc"><h4>Contact</h4><a>480-439-4000</a><a onclick="showPage('contact')">Request a Call</a></div></div><div class="fbtm"><span>© 2026 Ovation Assisted Living.</span><span>Website by Hudson.Social HQ</span></div></footer>
+</div>
+
+<!-- ══════════ CONTACT ══════════ -->
+<div class="page" id="page-contact">
+  <div class="ph">
+    <img class="ph-bg" src="https://static.wixstatic.com/media/9a7d3e_d8f985f09cf1493b9eaca677f2c55a18~mv2.jpg/v1/fill/w_980,h_468,al_c,q_85,enc_avif/9a7d3e_d8f985f09cf1493b9eaca677f2c55a18~mv2.jpg" alt="">
+    <div class="ph-inner">
+      <div class="ph-eye">Get In Touch</div>
+      <h1 class="ph-h1">We'd Love to Hear<br><em>From You</em></h1>
+      <p class="ph-p">Request a call and a Care Advisor will reach out to learn more about your loved one's needs — no pressure, just an honest conversation.</p>
+    </div>
+  </div>
+  <div class="contact-wrap">
+    <div>
+      <h3 class="ci-title">Let's Talk About <em style="font-style:italic;color:var(--slate);">Your Loved One</em></h3>
+      <p class="ci-body">Fill out the form and a member of our team will be in touch. It's on that call where we'll learn more about your needs and, if it's the right fit, arrange a walk-through at whichever location makes the most sense for your family.</p>
+      <div class="c-detail">
+        <div class="c-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5E727F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.09 9.81 19.79 19.79 0 01.03 1.21 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+          <div><div class="c-lbl">Main Phone</div><div class="c-val">480-439-4000</div></div>
+        </div>
+        <div class="c-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5E727F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div><div class="c-lbl">Serving</div><div class="c-val">Queen Creek, Gilbert & East Valley, AZ</div></div>
+        </div>
+      </div>
+      <div class="lc-cards">
+        <div class="lc"><div class="lc-n">Montelena</div><div class="lc-a">20174 E Sonoqui Blvd, Queen Creek, AZ 85142 · 480-439-4000</div></div>
+        <div class="lc"><div class="lc-n">Majestic Rose</div><div class="lc-a">4723 E. Buckboard Court, Gilbert, AZ 85297 · (480) 876-0200</div></div>
+        <div class="lc"><div class="lc-n">Accolade</div><div class="lc-a">4689 South Bandit Road, Gilbert, AZ 85297 · 253-209-5333</div></div>
+      </div>
+    </div>
+    <div class="form-panel">
+      <div class="form-title">Request a Call With a Care Advisor</div>
+      <div class="form-sub">A member of our team will reach out to you directly. No pressure — just an honest conversation about your family's needs.</div>
+      <form onsubmit="return false;">
+        <div class="form-row">
+          <div class="ff"><label>First Name</label><input placeholder="Jane"></div>
+          <div class="ff"><label>Last Name</label><input placeholder="Smith"></div>
+        </div>
+        <div class="ff"><label>Phone Number</label><input placeholder="(480) 000-0000"></div>
+        <div class="ff"><label>Email Address</label><input placeholder="jane@email.com"></div>
+        <div class="ff"><label>Relationship to Resident</label><select><option value="">Select...</option><option>Son / Daughter</option><option>Spouse / Partner</option><option>Sibling</option><option>Other Family Member</option><option>Legal Guardian</option></select></div>
+        <div class="ff"><label>Brief Diagnosis or Care Needs</label><textarea placeholder="Tell us a little about your loved one's situation..."></textarea></div>
+        <div class="ff"><label>Timeframe</label><select><option value="">Select...</option><option>Immediately</option><option>Within 30 days</option><option>1–3 months</option><option>3–6 months</option><option>Still researching</option></select></div>
+        <div class="ff"><label>Location of Interest</label><select><option value="">Select...</option><option>Montelena — Queen Creek, AZ</option><option>Majestic Rose — Gilbert, AZ</option><option>Accolade — Gilbert, AZ</option><option>Not sure yet</option></select></div>
+        <button class="btn-form">Request a Call With a Care Advisor</button>
+      </form>
+    </div>
+  </div>
+  <footer><div class="fg"><div class="fb"><svg width="170" height="52" viewBox="0 0 170 52" fill="none" xmlns="http://www.w3.org/2000/svg"><polyline points="1,19 22,5 43,19" stroke="#A5CADD" stroke-width="2.5" fill="none" stroke-linejoin="miter" stroke-linecap="square"/><line x1="0" y1="19" x2="5" y2="19" stroke="#A5CADD" stroke-width="2.5" stroke-linecap="square"/><line x1="40" y1="19" x2="45" y2="19" stroke="#A5CADD" stroke-width="2.5" stroke-linecap="square"/><rect x="33" y="7" width="4" height="6" rx="0.5" fill="#A5CADD"/><text x="8" y="42" font-family="'DM Serif Display',Georgia,serif" font-size="35" fill="#A5CADD">O</text><path d="M17,40 C16,34 15,28 17,22 C18,17 20,14 19,10" stroke="#D8E2D6" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M16,32 C12,27 8,22 5,17" stroke="#D8E2D6" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M17,26 C21,22 22,18 21,13" stroke="#D8E2D6" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="4" cy="16" rx="2.8" ry="1.6" fill="#D8E2D6" transform="rotate(-50 4 16)"/><ellipse cx="7" cy="20" rx="2.5" ry="1.5" fill="#D8E2D6" transform="rotate(-40 7 20)"/><ellipse cx="6" cy="24" rx="2.3" ry="1.4" fill="#D8E2D6" transform="rotate(-52 6 24)"/><ellipse cx="10" cy="22" rx="2.3" ry="1.4" fill="#D8E2D6" transform="rotate(-32 10 22)"/><ellipse cx="21" cy="12" rx="2.5" ry="1.5" fill="#D8E2D6" transform="rotate(22 21 12)"/><ellipse cx="23" cy="16" rx="2.3" ry="1.4" fill="#D8E2D6" transform="rotate(12 23 16)"/><ellipse cx="18" cy="13" rx="2.3" ry="1.4" fill="#D8E2D6" transform="rotate(-8 18 13)"/><text x="52" y="24" font-family="'DM Serif Display',Georgia,serif" font-size="17" fill="white" letter-spacing="3.5">OVATION</text><line x1="52" y1="29" x2="168" y2="29" stroke="#A5CADD" stroke-width="0.7"/><text x="52" y="39" font-family="'DM Sans',Helvetica,sans-serif" font-size="6.2" font-weight="500" fill="#A5CADD" letter-spacing="2.5">ASSISTED LIVING</text><text x="52" y="48" font-family="'DM Sans',Helvetica,sans-serif" font-size="5.8" fill="#7B8B78" letter-spacing="2">&amp; MEMORY CARE</text></svg><p>Three communities. One trusted team. East Valley, Arizona.</p></div><div class="fc"><h4>Navigate</h4><a onclick="showPage('home')">Home</a><a onclick="showPage('about')">About</a><a onclick="showPage('services')">Services</a><a onclick="showPage('locations')">Locations</a><a onclick="showPage('contact')">Contact</a></div><div class="fc"><h4>Locations</h4><a>Montelena — Queen Creek</a><a>Majestic Rose — Gilbert</a><a>Accolade — Gilbert</a></div><div class="fc"><h4>Contact</h4><a>480-439-4000</a></div></div><div class="fbtm"><span>© 2026 Ovation Assisted Living.</span><span>Website by Hudson.Social HQ</span></div></footer>
+</div>
+
+<!-- ══════════ CAREERS ══════════ -->
+<div class="page" id="page-careers">
+  <div class="ph">
+    <img class="ph-bg" src="https://majesticrosecarehome.com/wp-content/uploads/2023/12/5acd017ba71d8c15cf680a39-1674778528715-14-redhogmediaaz.jpg" alt="">
+    <div class="ph-inner">
+      <div class="ph-eye">Join Our Team</div>
+      <h1 class="ph-h1">Work Where Your Care<br><em>Actually Matters</em></h1>
+      <p class="ph-p">We are looking for people who show up with heart — staff who want to build real relationships, not just complete tasks.</p>
+    </div>
+  </div>
+  <section>
+    <div class="two-col">
+      <div>
+        <span class="eyebrow">Who We're Looking For</span>
+        <h2 class="sec-title">The Kind of People<br><em>Who Belong Here</em></h2>
+        <p class="body" style="margin-bottom:16px;">At Ovation, staff turnover is low — and that's intentional. We hire people who are in this for the relationships, not the routine. Our team knows residents by name, by story, by preference.</p>
+        <p class="body">If you believe that care is personal — that every resident deserves an advocate, not just a caregiver — we would love to hear from you.</p>
+      </div>
+      <div class="round-img aspect43"><img src="https://majesticrosecarehome.com/wp-content/uploads/2023/12/5acd017ba71d8c15cf680a39-1674778528715-14-redhogmediaaz.jpg" alt="Majestic Rose team Gilbert AZ"></div>
+    </div>
+    <div class="job-list" style="margin-top:60px;">
+      <div class="job-card"><div><div class="job-title">Caregiver / Direct Support Staff</div><div class="job-loc">Montelena — 20174 E Sonoqui Blvd, Queen Creek, AZ</div></div><div style="display:flex;align-items:center;gap:12px;"><span class="job-badge">Full-Time</span><button class="btn-p">Apply Now</button></div></div>
+      <div class="job-card"><div><div class="job-title">Caregiver / Direct Support Staff</div><div class="job-loc">Majestic Rose — 4723 E. Buckboard Court, Gilbert, AZ</div></div><div style="display:flex;align-items:center;gap:12px;"><span class="job-badge">Part-Time</span><button class="btn-p">Apply Now</button></div></div>
+      <div class="job-card"><div><div class="job-title">Memory Care Support Specialist</div><div class="job-loc">Accolade — 4689 South Bandit Road, Gilbert, AZ</div></div><div style="display:flex;align-items:center;gap:12px;"><span class="job-badge">Full-Time</span><button class="btn-p">Apply Now</button></div></div>
+    </div>
+  </section>
+  <section class="warm narrow" style="text-align:center;">
+    <h2 class="sec-title" style="text-align:center;margin:0 auto 18px;">Don't See Your Role<br><em>Listed?</em></h2>
+    <p class="body" style="text-align:center;margin:0 auto 34px;">Send us your resume and a brief note about why you're interested in Ovation. We're always open to hearing from the right people.</p>
+    <button class="btn-p" style="margin:0 auto;display:block;">Send Your Resume</button>
+  </section>
+  <div class="cta-band"><div><h2>Questions About Working at Ovation?</h2><p>Give us a call — we're happy to chat.</p></div><div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;"><button class="btn-white" onclick="showPage('contact')">Get In Touch</button><span class="cta-phone">480-439-4000</span></div></div>
+  <footer><div class="fg"><div class="fb"><svg width="170" height="52" viewBox="0 0 170 52" fill="none" xmlns="http://www.w3.org/2000/svg"><polyline points="1,19 22,5 43,19" stroke="#A5CADD" stroke-width="2.5" fill="none" stroke-linejoin="miter" stroke-linecap="square"/><line x1="0" y1="19" x2="5" y2="19" stroke="#A5CADD" stroke-width="2.5" stroke-linecap="square"/><line x1="40" y1="19" x2="45" y2="19" stroke="#A5CADD" stroke-width="2.5" stroke-linecap="square"/><rect x="33" y="7" width="4" height="6" rx="0.5" fill="#A5CADD"/><text x="8" y="42" font-family="'DM Serif Display',Georgia,serif" font-size="35" fill="#A5CADD">O</text><path d="M17,40 C16,34 15,28 17,22 C18,17 20,14 19,10" stroke="#D8E2D6" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M16,32 C12,27 8,22 5,17" stroke="#D8E2D6" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M17,26 C21,22 22,18 21,13" stroke="#D8E2D6" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="4" cy="16" rx="2.8" ry="1.6" fill="#D8E2D6" transform="rotate(-50 4 16)"/><ellipse cx="7" cy="20" rx="2.5" ry="1.5" fill="#D8E2D6" transform="rotate(-40 7 20)"/><ellipse cx="6" cy="24" rx="2.3" ry="1.4" fill="#D8E2D6" transform="rotate(-52 6 24)"/><ellipse cx="10" cy="22" rx="2.3" ry="1.4" fill="#D8E2D6" transform="rotate(-32 10 22)"/><ellipse cx="21" cy="12" rx="2.5" ry="1.5" fill="#D8E2D6" transform="rotate(22 21 12)"/><ellipse cx="23" cy="16" rx="2.3" ry="1.4" fill="#D8E2D6" transform="rotate(12 23 16)"/><ellipse cx="18" cy="13" rx="2.3" ry="1.4" fill="#D8E2D6" transform="rotate(-8 18 13)"/><text x="52" y="24" font-family="'DM Serif Display',Georgia,serif" font-size="17" fill="white" letter-spacing="3.5">OVATION</text><line x1="52" y1="29" x2="168" y2="29" stroke="#A5CADD" stroke-width="0.7"/><text x="52" y="39" font-family="'DM Sans',Helvetica,sans-serif" font-size="6.2" font-weight="500" fill="#A5CADD" letter-spacing="2.5">ASSISTED LIVING</text><text x="52" y="48" font-family="'DM Sans',Helvetica,sans-serif" font-size="5.8" fill="#7B8B78" letter-spacing="2">&amp; MEMORY CARE</text></svg><p>Three communities. One trusted team. East Valley, Arizona.</p></div><div class="fc"><h4>Navigate</h4><a onclick="showPage('home')">Home</a><a onclick="showPage('about')">About</a><a onclick="showPage('services')">Services</a><a onclick="showPage('locations')">Locations</a><a onclick="showPage('contact')">Contact</a></div><div class="fc"><h4>Locations</h4><a>Montelena</a><a>Majestic Rose</a><a>Accolade</a></div><div class="fc"><h4>Contact</h4><a>480-439-4000</a><a onclick="showPage('contact')">Request a Call</a></div></div><div class="fbtm"><span>© 2026 Ovation Assisted Living.</span><span>Website by Hudson.Social HQ</span></div></footer>
+</div>
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  const n=document.getElementById('nav-'+id);
+  if(n) n.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleFaq(el){ el.closest('.faq-item').classList.toggle('open'); }
+</script>
+
+<!-- ═══════════════════════════════════════════════════════
+  OVATION UNIVERSAL SITE EDITOR v2
+  • Double-click ANY text, button, label, link to edit
+  • Click ANY photo to swap (including hero backgrounds)
+  • Click the logo text to edit wordmark lines
+  • Right-click ANYTHING for a context menu
+  • Brand color picker to change site colors globally
+  • Cmd+S / Ctrl+S saves the file reminder
+═══════════════════════════════════════════════════════ -->
+<style>
+/* ── EDITOR FAB ── */
+#ed-fab {
+  position:fixed; bottom:28px; right:28px; z-index:9999;
+  background:#3D4F58; color:white; border:none; border-radius:50px;
+  padding:13px 22px; font-family:'DM Sans',sans-serif; font-size:13px;
+  font-weight:600; cursor:pointer; box-shadow:0 4px 20px rgba(0,0,0,0.25);
+  display:flex; align-items:center; gap:8px; transition:all 0.15s; letter-spacing:0.02em;
+}
+#ed-fab:hover { background:#4A5C68; transform:translateY(-2px); box-shadow:0 6px 24px rgba(0,0,0,0.3); }
+#ed-fab.on { background:#BB8F77; }
+
+/* ── EDIT BANNER ── */
+#ed-banner {
+  display:none; position:fixed; top:36px; left:0; right:0; z-index:9990;
+  background:#BB8F77; color:white; text-align:center; padding:9px 16px;
+  font-family:'DM Mono',monospace; font-size:11px; letter-spacing:0.15em;
+  pointer-events:none;
+}
+body.edon #ed-banner { display:block; }
+body.edon nav { top:73px; }
+
+/* ── EDITABLE ELEMENTS ── */
+body.edon [data-ed] {
+  outline:1.5px dashed rgba(94,114,127,0.28);
+  border-radius:3px; cursor:text; transition:outline 0.12s;
+}
+body.edon [data-ed]:hover { outline:2px solid #5E727F; background:rgba(94,114,127,0.04); }
+body.edon [data-ed].eding { outline:2px solid #BB8F77; background:rgba(187,143,119,0.07); }
+
+/* ── PHOTO HOVER ── */
+body.edon [data-edphoto] { cursor:pointer; position:relative; }
+body.edon [data-edphoto]::after {
+  content:''; position:absolute; inset:0; background:transparent;
+  transition:background 0.2s; border-radius:inherit; pointer-events:none;
+}
+body.edon [data-edphoto]:hover::after { background:rgba(61,79,88,0.45); }
+body.edon [data-edphoto]:hover::before {
+  content:'Swap Photo';
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  z-index:2; color:white; font-family:'DM Sans',sans-serif; font-size:13px;
+  font-weight:700; letter-spacing:0.06em; pointer-events:none; white-space:nowrap;
+  background:rgba(0,0,0,0.35); padding:7px 16px; border-radius:20px;
+}
+
+/* ── HERO BG SWAP BUTTON ── */
+.ed-bg-btn {
+  display:none; position:absolute; top:16px; right:16px; z-index:10;
+  background:rgba(61,79,88,0.85); color:white; border:none; border-radius:6px;
+  padding:8px 14px; font-family:'DM Sans',sans-serif; font-size:12px; font-weight:600;
+  cursor:pointer; letter-spacing:0.04em; transition:background 0.15s;
+}
+body.edon .hero .ed-bg-btn,
+body.edon .ph .ed-bg-btn { display:block; }
+.ed-bg-btn:hover { background:rgba(61,79,88,1); }
+
+/* ── CONTEXT MENU ── */
+#ed-ctx {
+  display:none; position:fixed; z-index:10001;
+  background:#fff; border-radius:8px; padding:6px 0;
+  box-shadow:0 8px 32px rgba(0,0,0,0.18); min-width:180px;
+  font-family:'DM Sans',sans-serif; font-size:13.5px;
+  border:1px solid rgba(0,0,0,0.08);
+}
+#ed-ctx.show { display:block; }
+.ctx-item {
+  padding:9px 16px; cursor:pointer; color:#2C3030;
+  display:flex; align-items:center; gap:10px; transition:background 0.1s;
+}
+.ctx-item:hover { background:#F6F3EB; color:#5E727F; }
+.ctx-item svg { flex-shrink:0; opacity:0.6; }
+.ctx-sep { height:1px; background:#F0EDE8; margin:4px 0; }
+.ctx-label {
+  padding:5px 16px 2px; font-size:10.5px; font-weight:600;
+  letter-spacing:0.1em; text-transform:uppercase; color:#9AACAC;
+}
+
+/* ── MODALS SHARED ── */
+.ed-modal {
+  display:none; position:fixed; inset:0; z-index:10000;
+  background:rgba(0,0,0,0.48); align-items:center; justify-content:center;
+}
+.ed-modal.open { display:flex; }
+.ed-modal-box {
+  background:#F6F3EB; border-radius:12px; padding:36px;
+  width:520px; max-width:92vw; box-shadow:0 20px 60px rgba(0,0,0,0.28);
+  max-height:90vh; overflow-y:auto;
+}
+.ed-modal-box h3 {
+  font-family:'DM Serif Display',serif; font-size:24px; color:#2C3030; margin-bottom:6px;
+}
+.ed-modal-box .ed-mdesc {
+  font-size:13px; color:#6B7878; margin-bottom:22px; line-height:1.6;
+}
+.ed-inp {
+  width:100%; padding:11px 13px; border:1.5px solid #D8E2D6; border-radius:6px;
+  font-family:'DM Sans',sans-serif; font-size:13.5px; color:#2C3030;
+  background:white; margin-bottom:14px; transition:border-color 0.15s;
+}
+.ed-inp:focus { outline:none; border-color:#5E727F; }
+.ed-preview-img {
+  width:100%; height:180px; object-fit:cover; border-radius:8px;
+  margin-bottom:14px; background:#D8E2D6; border:1.5px solid #D8E2D6;
+}
+.ed-btns { display:flex; gap:10px; justify-content:flex-end; margin-top:6px; }
+.ed-btn-cancel {
+  padding:10px 22px; background:transparent; border:1.5px solid #D8E2D6;
+  border-radius:5px; font-family:'DM Sans',sans-serif; font-size:13px;
+  color:#6B7878; cursor:pointer; transition:all 0.15s;
+}
+.ed-btn-cancel:hover { border-color:#9AACAC; color:#3E4A4A; }
+.ed-btn-ok {
+  padding:10px 22px; background:#5E727F; border:none; border-radius:5px;
+  font-family:'DM Sans',sans-serif; font-size:13px; font-weight:600;
+  color:white; cursor:pointer; transition:background 0.15s;
+}
+.ed-btn-ok:hover { background:#4A5C68; }
+
+/* ── COLOR PICKER PANEL ── */
+.color-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:18px; }
+.color-row { display:flex; flex-direction:column; gap:5px; }
+.color-row label { font-size:11px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#6B7878; }
+.color-row-inner { display:flex; align-items:center; gap:8px; }
+.color-row input[type=color] { width:40px; height:32px; padding:2px; border:1.5px solid #D8E2D6; border-radius:5px; cursor:pointer; background:white; }
+.color-row .color-hex { flex:1; padding:7px 10px; border:1.5px solid #D8E2D6; border-radius:5px; font-family:'DM Mono',monospace; font-size:12.5px; color:#2C3030; background:white; }
+.color-row .color-hex:focus { outline:none; border-color:#5E727F; }
+
+/* ── LOGO EDITOR ── */
+.logo-line-group { margin-bottom:14px; }
+.logo-line-group label { display:block; font-size:11px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#6B7878; margin-bottom:5px; }
+
+/* ── TOAST ── */
+#ed-toast {
+  display:none; position:fixed; bottom:88px; right:28px; z-index:9999;
+  background:#3D4F58; color:white; padding:10px 18px; border-radius:8px;
+  font-family:'DM Sans',sans-serif; font-size:13px; font-weight:500;
+  box-shadow:0 4px 16px rgba(0,0,0,0.2);
+}
+@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── HINT BAR ── */
+#ed-hint {
+  display:none; position:fixed; bottom:88px; left:50%; transform:translateX(-50%);
+  z-index:9998; background:rgba(61,79,88,0.9); color:white; padding:8px 20px;
+  border-radius:20px; font-family:'DM Sans',sans-serif; font-size:12px;
+  pointer-events:none; white-space:nowrap; letter-spacing:0.02em;
+}
+body.edon #ed-hint { display:block; }
+</style>
+
+<!-- EDIT BANNER -->
+<div id="ed-banner">✏ EDIT MODE &nbsp;—&nbsp; Double-click text &nbsp;·&nbsp; Click photos &nbsp;·&nbsp; Right-click anything &nbsp;·&nbsp; CMD+S to save</div>
+
+<!-- HINT -->
+<div id="ed-hint">Double-click any text to edit &nbsp;·&nbsp; Click any photo to swap &nbsp;·&nbsp; Right-click for more options</div>
+
+<!-- CONTEXT MENU -->
+<div id="ed-ctx">
+  <div class="ctx-label">Edit</div>
+  <div class="ctx-item" id="ctx-text" onclick="ctxEditText()">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+    Edit Text
+  </div>
+  <div class="ctx-item" id="ctx-photo" onclick="ctxSwapPhoto()" style="display:none">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+    Swap Photo
+  </div>
+  <div class="ctx-item" id="ctx-bg" onclick="ctxSwapBg()" style="display:none">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+    Swap Background Image
+  </div>
+  <div class="ctx-sep"></div>
+  <div class="ctx-item" onclick="openColors()">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 011.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+    Brand Colors
+  </div>
+  <div class="ctx-item" onclick="openLogoEditor()">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+    Edit Logo Text
+  </div>
+  <div class="ctx-sep"></div>
+  <div class="ctx-item" onclick="hideCtx()" style="color:#9AACAC;">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    Cancel
+  </div>
+</div>
+
+<!-- PHOTO SWAP MODAL -->
+<div class="ed-modal" id="photo-modal">
+  <div class="ed-modal-box">
+    <h3>Swap Photo</h3>
+    <p class="ed-mdesc">Paste a direct image URL (.jpg .png .webp). You can right-click any image online and choose "Copy Image Address" to get the URL.</p>
+    <img id="pm-preview" class="ed-preview-img" src="" alt="Preview">
+    <input id="pm-url" class="ed-inp" type="text" placeholder="Paste image URL here...">
+    <div class="ed-btns">
+      <button class="ed-btn-cancel" onclick="closeModal('photo-modal')">Cancel</button>
+      <button class="ed-btn-ok" onclick="applyPhoto()">Apply Photo</button>
+    </div>
+  </div>
+</div>
+
+<!-- BG SWAP MODAL -->
+<div class="ed-modal" id="bg-modal">
+  <div class="ed-modal-box">
+    <h3>Swap Background Image</h3>
+    <p class="ed-mdesc">Replace the background photo for this hero or page header section.</p>
+    <img id="bgm-preview" class="ed-preview-img" src="" alt="Preview">
+    <input id="bgm-url" class="ed-inp" type="text" placeholder="Paste image URL here...">
+    <div class="ed-btns">
+      <button class="ed-btn-cancel" onclick="closeModal('bg-modal')">Cancel</button>
+      <button class="ed-btn-ok" onclick="applyBg()">Apply Background</button>
+    </div>
+  </div>
+</div>
+
+<!-- BRAND COLORS MODAL -->
+<div class="ed-modal" id="colors-modal">
+  <div class="ed-modal-box">
+    <h3>Brand Colors</h3>
+    <p class="ed-mdesc">Change any brand color and it updates everywhere on the site instantly.</p>
+    <div class="color-grid">
+      <div class="color-row">
+        <label>Slate (Primary)</label>
+        <div class="color-row-inner">
+          <input type="color" id="c-slate" value="#5E727F" oninput="liveColor('--slate',this.value);document.getElementById('ch-slate').value=this.value">
+          <input type="text" class="color-hex" id="ch-slate" value="#5E727F" oninput="syncColor('c-slate','--slate',this.value)">
+        </div>
+      </div>
+      <div class="color-row">
+        <label>Tan (Accent)</label>
+        <div class="color-row-inner">
+          <input type="color" id="c-tan" value="#BB8F77" oninput="liveColor('--tan',this.value);document.getElementById('ch-tan').value=this.value">
+          <input type="text" class="color-hex" id="ch-tan" value="#BB8F77" oninput="syncColor('c-tan','--tan',this.value)">
+        </div>
+      </div>
+      <div class="color-row">
+        <label>Cream (Background)</label>
+        <div class="color-row-inner">
+          <input type="color" id="c-cream" value="#F6F3EB" oninput="liveColor('--cream',this.value);document.getElementById('ch-cream').value=this.value">
+          <input type="text" class="color-hex" id="ch-cream" value="#F6F3EB" oninput="syncColor('c-cream','--cream',this.value)">
+        </div>
+      </div>
+      <div class="color-row">
+        <label>Sage (Stone)</label>
+        <div class="color-row-inner">
+          <input type="color" id="c-stone" value="#D8E2D6" oninput="liveColor('--stone',this.value);document.getElementById('ch-stone').value=this.value">
+          <input type="text" class="color-hex" id="ch-stone" value="#D8E2D6" oninput="syncColor('c-stone','--stone',this.value)">
+        </div>
+      </div>
+      <div class="color-row">
+        <label>Sky Blue (Accent)</label>
+        <div class="color-row-inner">
+          <input type="color" id="c-sky" value="#A5CADD" oninput="liveColor('--sky',this.value);document.getElementById('ch-sky').value=this.value">
+          <input type="text" class="color-hex" id="ch-sky" value="#A5CADD" oninput="syncColor('c-sky','--sky',this.value)">
+        </div>
+      </div>
+      <div class="color-row">
+        <label>Dark (Headers)</label>
+        <div class="color-row-inner">
+          <input type="color" id="c-dark" value="#3D4F58" oninput="liveColor('--dark',this.value);document.getElementById('ch-dark').value=this.value">
+          <input type="text" class="color-hex" id="ch-dark" value="#3D4F58" oninput="syncColor('c-dark','--dark',this.value)">
+        </div>
+      </div>
+      <div class="color-row">
+        <label>Warm (Alt Background)</label>
+        <div class="color-row-inner">
+          <input type="color" id="c-warm" value="#EEF2EE" oninput="liveColor('--warm',this.value);document.getElementById('ch-warm').value=this.value">
+          <input type="text" class="color-hex" id="ch-warm" value="#EEF2EE" oninput="syncColor('c-warm','--warm',this.value)">
+        </div>
+      </div>
+      <div class="color-row">
+        <label>Ink (Body Text)</label>
+        <div class="color-row-inner">
+          <input type="color" id="c-ink" value="#2C3030" oninput="liveColor('--ink',this.value);document.getElementById('ch-ink').value=this.value">
+          <input type="text" class="color-hex" id="ch-ink" value="#2C3030" oninput="syncColor('c-ink','--ink',this.value)">
+        </div>
+      </div>
+    </div>
+    <div class="ed-btns">
+      <button class="ed-btn-cancel" onclick="closeModal('colors-modal')">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOGO EDITOR MODAL -->
+<div class="ed-modal" id="logo-modal">
+  <div class="ed-modal-box">
+    <h3>Edit Logo Text</h3>
+    <p class="ed-mdesc">Update the wordmark lines that appear next to the icon in the nav and footers.</p>
+    <div class="logo-line-group">
+      <label>Main Name (large caps)</label>
+      <input type="text" class="ed-inp" id="logo-line1" value="OVATION">
+    </div>
+    <div class="logo-line-group">
+      <label>Line 2 (e.g. ASSISTED LIVING)</label>
+      <input type="text" class="ed-inp" id="logo-line2" value="ASSISTED LIVING">
+    </div>
+    <div class="logo-line-group">
+      <label>Line 3 (e.g. &amp; MEMORY CARE)</label>
+      <input type="text" class="ed-inp" id="logo-line3" value="&amp; MEMORY CARE">
+    </div>
+    <div class="ed-btns">
+      <button class="ed-btn-cancel" onclick="closeModal('logo-modal')">Cancel</button>
+      <button class="ed-btn-ok" onclick="applyLogo()">Apply to All Logos</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="ed-toast">Changes saved ✓</div>
+
+<!-- EDITOR FAB -->
+<button id="ed-fab" onclick="toggleEdit()">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+  <span id="ed-label">Edit Site</span>
+</button>
+
+<script>
+(function(){
+  let on = false;
+  let ctxTarget = null;
+  let currentPhotoEl = null;
+  let currentBgEl = null;
+
+  /* ── CSS VAR LIVE UPDATE ── */
+  window.liveColor = function(varName, val) {
+    document.documentElement.style.setProperty(varName, val);
+    // also update darker variant for slate
+    if (varName === '--slate') {
+      const d = shadeColor(val, -15);
+      document.documentElement.style.setProperty('--slate-d', d);
+    }
+    toast();
+  };
+  window.syncColor = function(pickerId, varName, hexVal) {
+    if (/^#[0-9A-Fa-f]{6}$/.test(hexVal)) {
+      document.getElementById(pickerId).value = hexVal;
+      liveColor(varName, hexVal);
+    }
+  };
+  function shadeColor(hex, pct) {
+    const num = parseInt(hex.slice(1), 16);
+    const amt = Math.round(2.55 * pct);
+    const R = Math.min(255,Math.max(0,(num>>16)+amt));
+    const G = Math.min(255,Math.max(0,((num>>8)&0xFF)+amt));
+    const B = Math.min(255,Math.max(0,(num&0xFF)+amt));
+    return '#'+(0x1000000+(R<<16)+(G<<8)+B).toString(16).slice(1);
+  }
+
+  /* ── TOGGLE EDIT MODE ── */
+  window.toggleEdit = function() {
+    on = !on;
+    const fab = document.getElementById('ed-fab');
+    const lbl = document.getElementById('ed-label');
+    if (on) {
+      document.body.classList.add('edon');
+      fab.classList.add('on');
+      lbl.textContent = 'Exit Edit Mode';
+      scanEditables();
+      scanPhotos();
+      addBgButtons();
+    } else {
+      document.body.classList.remove('edon');
+      fab.classList.remove('on');
+      lbl.textContent = 'Edit Site';
+      closeAllEditing();
+      hideCtx();
+    }
+  };
+
+  /* ── SCAN ALL TEXT NODES ── */
+  function scanEditables() {
+    // Universal: grab every element that has direct text and isn't a script/style/svg
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT, {
+      acceptNode(node) {
+        if (['SCRIPT','STYLE','SVG','PATH','POLYLINE','LINE','ELLIPSE','RECT','CIRCLE','TEXT'].includes(node.tagName.toUpperCase())) return NodeFilter.FILTER_REJECT;
+        if (node.closest('#ed-fab,#ed-ctx,#ed-banner,#ed-hint,#ed-toast,.ed-modal,.preview-bar')) return NodeFilter.FILTER_REJECT;
+        if (node.closest('.nav-logo')) return NodeFilter.FILTER_REJECT;
+        // Only accept leaf-ish text nodes (has text content, few/no block children)
+        const text = node.textContent.trim();
+        if (!text) return NodeFilter.FILTER_SKIP;
+        const blockChildren = [...node.children].filter(c => {
+          const d = getComputedStyle(c).display;
+          return d === 'block' || d === 'flex' || d === 'grid';
+        });
+        if (blockChildren.length > 2) return NodeFilter.FILTER_SKIP;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.hasAttribute('data-ed')) continue;
+      node.setAttribute('data-ed', 'true');
+      node.addEventListener('dblclick', onDblClick);
+      node.addEventListener('contextmenu', onCtxMenu);
+      node.addEventListener('blur', onBlur);
+      node.addEventListener('keydown', onKeyDown);
+    }
+  }
+
+  function onDblClick(e) {
+    if (!on) return;
+    e.stopPropagation(); e.preventDefault();
+    closeAllEditing();
+    this.setAttribute('contenteditable','true');
+    this.classList.add('eding');
+    this.focus();
+    placeCursor(this, e);
+  }
+  function onBlur() {
+    this.setAttribute('contenteditable','false');
+    this.classList.remove('eding');
+    toast();
+  }
+  function onKeyDown(e) {
+    if (e.key === 'Escape') { this.blur(); return; }
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      document.execCommand('insertLineBreak');
+    }
+  }
+  function closeAllEditing() {
+    document.querySelectorAll('[data-ed].eding').forEach(x => {
+      x.setAttribute('contenteditable','false');
+      x.classList.remove('eding');
+    });
+  }
+  function placeCursor(el, e) {
+    try {
+      const range = document.caretRangeFromPoint(e.clientX, e.clientY);
+      if (range) { const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range); }
+    } catch(_) {}
+  }
+
+  /* ── SCAN PHOTOS ── */
+  function scanPhotos() {
+    document.querySelectorAll('img:not([data-edphoto])').forEach(img => {
+      if (img.closest('.nav-logo,.ed-modal,#ed-ctx,#ed-fab')) return;
+      if (img.classList.contains('ph-bg')) return; // handled by bg buttons
+      img.setAttribute('data-edphoto','true');
+      img.addEventListener('click', function(e) {
+        if (!on) return;
+        e.stopPropagation();
+        openPhotoModal(this);
+      });
+      img.addEventListener('contextmenu', function(e) {
+        if (!on) return;
+        e.preventDefault();
+        currentPhotoEl = this;
+        showCtx(e, { photo: true, text: false });
+      });
+    });
+  }
+
+  /* ── ADD BG SWAP BUTTONS TO HERO & PAGE HEADERS ── */
+  function addBgButtons() {
+    document.querySelectorAll('.hero, .ph').forEach(section => {
+      if (section.querySelector('.ed-bg-btn')) return;
+      const btn = document.createElement('button');
+      btn.className = 'ed-bg-btn';
+      btn.textContent = 'Swap Background Photo';
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const bgImg = section.querySelector('.ph-bg, .hero-bg img');
+        currentBgEl = bgImg;
+        openBgModal(bgImg);
+      });
+      section.style.position = 'relative';
+      section.appendChild(btn);
+    });
+  }
+
+  /* ── CONTEXT MENU ── */
+  function onCtxMenu(e) {
+    if (!on) return;
+    e.preventDefault();
+    ctxTarget = this;
+    showCtx(e, { text: true, photo: false });
+  }
+  function showCtx(e, opts) {
+    const ctx = document.getElementById('ed-ctx');
+    document.getElementById('ctx-text').style.display = opts.text ? 'flex' : 'none';
+    document.getElementById('ctx-photo').style.display = opts.photo ? 'flex' : 'none';
+    document.getElementById('ctx-bg').style.display = 'none'; // shown via bg btn
+    ctx.style.left = Math.min(e.clientX, window.innerWidth - 200) + 'px';
+    ctx.style.top = Math.min(e.clientY, window.innerHeight - 280) + 'px';
+    ctx.classList.add('show');
+  }
+  window.hideCtx = function() { document.getElementById('ed-ctx').classList.remove('show'); };
+  document.addEventListener('click', hideCtx);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideCtx(); closeAllEditing(); }});
+
+  window.ctxEditText = function() {
+    hideCtx();
+    if (!ctxTarget) return;
+    ctxTarget.setAttribute('contenteditable','true');
+    ctxTarget.classList.add('eding');
+    ctxTarget.focus();
+    const sel = window.getSelection();
+    sel.selectAllChildren(ctxTarget);
+    sel.collapseToEnd();
+  };
+  window.ctxSwapPhoto = function() {
+    hideCtx();
+    if (currentPhotoEl) openPhotoModal(currentPhotoEl);
+  };
+  window.ctxSwapBg = function() {
+    hideCtx();
+    if (currentBgEl) openBgModal(currentBgEl);
+  };
+
+  /* ── PHOTO MODAL ── */
+  function openPhotoModal(img) {
+    currentPhotoEl = img;
+    const preview = document.getElementById('pm-preview');
+    const inp = document.getElementById('pm-url');
+    preview.src = img.src;
+    inp.value = img.src;
+    inp.oninput = () => { preview.src = inp.value; };
+    openModal('photo-modal');
+    setTimeout(() => { inp.focus(); inp.select(); }, 100);
+  }
+  window.applyPhoto = function() {
+    const url = document.getElementById('pm-url').value.trim();
+    if (url && currentPhotoEl) { currentPhotoEl.src = url; toast(); }
+    closeModal('photo-modal');
+  };
+
+  /* ── BG MODAL ── */
+  function openBgModal(bgImg) {
+    const preview = document.getElementById('bgm-preview');
+    const inp = document.getElementById('bgm-url');
+    preview.src = bgImg ? bgImg.src : '';
+    inp.value = bgImg ? bgImg.src : '';
+    inp.oninput = () => { preview.src = inp.value; };
+    openModal('bg-modal');
+    setTimeout(() => { inp.focus(); inp.select(); }, 100);
+  }
+  window.applyBg = function() {
+    const url = document.getElementById('bgm-url').value.trim();
+    if (url && currentBgEl) { currentBgEl.src = url; toast(); }
+    closeModal('bg-modal');
+  };
+
+  /* ── COLORS MODAL ── */
+  window.openColors = function() { hideCtx(); openModal('colors-modal'); };
+
+  /* ── LOGO EDITOR ── */
+  window.openLogoEditor = function() {
+    hideCtx();
+    // Pre-fill from first nav logo text elements
+    const svgs = document.querySelectorAll('.nav-logo svg, .fb svg');
+    if (svgs.length) {
+      const texts = svgs[0].querySelectorAll('text');
+      if (texts[1]) document.getElementById('logo-line1').value = texts[1].textContent;
+      if (texts[2]) document.getElementById('logo-line2').value = texts[2].textContent;
+      if (texts[3]) document.getElementById('logo-line3').value = texts[3].textContent;
+    }
+    openModal('logo-modal');
+  };
+  window.applyLogo = function() {
+    const l1 = document.getElementById('logo-line1').value;
+    const l2 = document.getElementById('logo-line2').value;
+    const l3 = document.getElementById('logo-line3').value;
+    // Update all SVG wordmark text nodes across nav + footers
+    document.querySelectorAll('.nav-logo svg, .fb svg').forEach(svg => {
+      const texts = svg.querySelectorAll('text');
+      if (texts[1]) texts[1].textContent = l1;
+      if (texts[2]) texts[2].textContent = l2;
+      if (texts[3]) texts[3].textContent = l3;
+    });
+    closeModal('logo-modal');
+    toast();
+  };
+
+  /* ── MODAL HELPERS ── */
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  window.closeModal = function(id) { document.getElementById(id).classList.remove('open'); };
+  document.querySelectorAll('.ed-modal').forEach(m => {
+    m.addEventListener('click', function(e) { if (e.target === this) this.classList.remove('open'); });
+  });
+  // Modal enter keys
+  ['pm-url','bgm-url'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('keydown', e => {
+      if (e.key === 'Enter') id === 'pm-url' ? applyPhoto() : applyBg();
+      if (e.key === 'Escape') closeModal(id === 'pm-url' ? 'photo-modal' : 'bg-modal');
+    });
+  });
+
+  /* ── TOAST ── */
+  let toastT;
+  function toast() {
+    const t = document.getElementById('ed-toast');
+    t.style.display = 'block';
+    t.style.animation = 'toastIn 0.2s ease';
+    clearTimeout(toastT);
+    toastT = setTimeout(() => { t.style.display = 'none'; }, 2200);
+  }
+
+  /* ── CMD+S REMINDER ── */
+  document.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key === 's') {
+      e.preventDefault();
+      toast();
+      const t = document.getElementById('ed-toast');
+      t.textContent = 'Press Cmd+S → Save As → Webpage HTML Only';
+      setTimeout(() => { t.textContent = 'Changes saved ✓'; }, 3000);
+    }
+  });
+
+  /* ── RE-SCAN ON PAGE SWITCH ── */
+  const _orig = window.showPage;
+  window.showPage = function(id) {
+    _orig(id);
+    if (on) setTimeout(() => { scanEditables(); scanPhotos(); addBgButtons(); }, 120);
+  };
+
+})();
+</script>
+</body>
+</html>
